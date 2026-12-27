@@ -1,0 +1,126 @@
+<svg viewBox="0 0 1090 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七种主题的界面对比"><g transform="translate(10 10)">
+  <rect width="146" height="176" rx="13" fill="#f5f5f7" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#1d1d1f">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">01</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#0071e3"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#1d1d1f" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#0071e3"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#1d1d1f" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#0071e3"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#0071e3" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">瓷白极简</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">apple</text>
+  </g>
+ </g>
+<g transform="translate(164 10)">
+  <rect width="146" height="176" rx="13" fill="#f2f6f5" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#112422">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">02</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#0f766e"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#ffffff" stroke="#112422" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#112422" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#0f766e"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#112422" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#112422" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#0f766e"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#0f766e" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">汝窑天青</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">celadon</text>
+  </g>
+ </g>
+<g transform="translate(318 10)">
+  <rect width="146" height="176" rx="13" fill="#faf6ee" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#1f1916">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">03</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#b9382c"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#fffdf9" stroke="#1f1916" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#1f1916" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#b9382c"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#1f1916" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#1f1916" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#b9382c"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#b9382c" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">宣纸朱砂</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">ming</text>
+  </g>
+ </g>
+<g transform="translate(472 10)">
+  <rect width="146" height="176" rx="13" fill="#f2f5ef" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#1a241d">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">04</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#2f6f4e"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#ffffff" stroke="#1a241d" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#1a241d" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#2f6f4e"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#1a241d" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#1a241d" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#2f6f4e"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#2f6f4e" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">青林护眼</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">sage</text>
+  </g>
+ </g>
+<g transform="translate(626 10)">
+  <rect width="146" height="176" rx="13" fill="#0c0c0e" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#f4f4f6">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">05</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#9580ff"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#17171b" stroke="#f4f4f6" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#f4f4f6" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#9580ff"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#f4f4f6" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#9580ff"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#9580ff" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">暮紫星夜</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">linear</text>
+  </g>
+ </g>
+<g transform="translate(780 10)">
+  <rect width="146" height="176" rx="13" fill="#09090a" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#f4f2ec">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">06</text>
+   
+   <circle cx="121" cy="23" r="8" fill="#e4be78"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#161618" stroke="#f4f2ec" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#f4f2ec" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#e4be78"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#f4f2ec" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#f4f2ec" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#e4be78"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#e4be78" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">黑金曜石</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">obsidian</text>
+  </g>
+ </g>
+<g transform="translate(934 10)">
+  <rect width="146" height="176" rx="13" fill="#000000" stroke="#888" stroke-opacity=".26"/>
+  <g fill="#ffffff">
+   <text x="15" y="28" font-size="13" font-family="monospace" opacity=".77">07</text>
+   <circle cx="100" cy="23" r="8" fill="#f54299"/>
+   <circle cx="121" cy="23" r="8" fill="#ffbff8"/>
+   <rect x="14" y="45" width="118" height="77" rx="8" fill="#101010" stroke="#ffffff" stroke-opacity=".12"/>
+   <path d="M14 62H132M44 62V122" stroke="#ffffff" stroke-opacity=".1"/>
+   <circle cx="24" cy="54" r="2.5" fill="#ffbff8"/>
+   <circle cx="32" cy="54" r="2.5" opacity=".3"/>
+   <path d="M24 75h12m-12 8h9m-9 8h11m-11 8h6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+   <path d="M56 75h47m-47 10h63m-63 7h38" stroke="#ffffff" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="54" y="101" width="39" height="11" rx="5" fill="#ffbff8"/>
+   <rect x="97" y="101" width="25" height="11" rx="5" fill="#ffbff8" opacity=".24"/>
+   <text x="73" y="147" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle" font-weight="600">Y2K 黑粉</text>
+   <text x="73" y="165" font-size="12" font-family="monospace" text-anchor="middle" opacity=".78">rose</text>
+  </g>
+ </g></svg>
