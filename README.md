@@ -6,6 +6,8 @@
 
 **给编程助手的界面设计技能**　转动模型，试听波形，拖过曲线读数。用同一套玻璃界面，搭出自己的创作工作台。
 
+**[▶ 在线体验](https://xinqwq.github.io/liquid-glass-studio-ui/)**　·　[简体中文](https://xinqwq.github.io/liquid-glass-studio-ui/?lang=zh)　·　[日本語](https://xinqwq.github.io/liquid-glass-studio-ui/?lang=ja)　·　[English](https://xinqwq.github.io/liquid-glass-studio-ui/?lang=en)
+
 [交互展台](#六个交互展台)　·　[开始使用](#开始使用)　·　[七套主题](#七套主题)　·　[动效图鉴](#动效图鉴)　·　[工作台](#工作台)　·　[技能指令](./SKILL.md)
 
 **React 18 / 19**　 · 　**TypeScript**　 · 　**CSS + SVG**　 · 　[**MIT**](./LICENSE)
@@ -14,7 +16,9 @@
 
 ## 六个交互展台
 
-> **打开主页**　下载并解压整个目录，双击 [assets/studio.html](./assets/studio.html)，点顶栏「工作台」。在「主题」选中 **Y2K 黑粉**，就能在「浅樱粉」和「千禧粉」之间切换。网页可离线使用，无需安装依赖。GitHub 上的 HTML 链接会显示源码，下图是主页操作实录。
+> **[打开演示页](https://xinqwq.github.io/liquid-glass-studio-ui/?lang=zh)**　点「24 秒导览」，看模型旋转、数字滚动、海报切换和微动效。也可以[直接进入工作台](https://xinqwq.github.io/liquid-glass-studio-ui/?lang=zh#workbench)，自己拖动模型、试听音效、切换配色。
+>
+> **离线体验**　下载并解压整个目录，双击 [assets/studio.html](./assets/studio.html) 即可。无需安装依赖。在线版和离线版都支持中文、日语和英语。
 
 ![在浅樱粉与千禧粉之间切换，观察星环之心、波形、数字翻滚、海报轮播、审阅彩带和流程图](./assets/workbench.webp)
 
@@ -234,6 +238,6 @@ CSS 从根元素继承颜色。给 3D、声波及 Markdown 组件显式传入 `t
 
 [技能入口](./SKILL.md)　·　[组件选型与兼容性](./references/open-source-library-matrix.md)　·　[3D、图像与音频](./references/showcase-3d-image-media.md)　·　[审阅与数据工作台](./references/review-and-data-workbenches.md)
 
-本目录含 **15 个模板、3 份专题指南、5 个演示资源**，以及 `README.md`、`SKILL.md` 和 `LICENSE`。共 26 个文件。主页独立运行，不依赖项目数据、账户或远程服务。
+技能包包含 **15 个模板、3 份专题指南、5 个演示资源**，以及 `README.md`、`SKILL.md` 和 `LICENSE`。共 26 个文件。主页独立运行，不依赖项目数据、账户或远程服务。
 
 功能卡片的节奏参考 [ReadMe AI](https://readme.com/ai)。本包使用独立绘制的 SVG、Canvas 图形、CSS 动画和通用示例，封面与动图来自本地演示。壁炉微焰与琉璃风铃由 OpenAI Sound 生成，经过电平调整和淡入淡出处理，内嵌于演示页。代码和文档采用 [MIT 许可](./LICENSE)，接入的第三方库遵循各自的许可证。

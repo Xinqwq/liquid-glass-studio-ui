@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% capture studio %}{% include_relative assets/studio.html %}{% endcapture %}
+{{ studio | replace: 'rel="stylesheet" href="../', 'rel="stylesheet" href="./' }}

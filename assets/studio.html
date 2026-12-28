@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liquid Glass Studio UI · v2 动效手册</title>
+<meta name="description" content="Liquid Glass Studio UI · Interactive themes, motion and React components.">
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="../templates/tokens-and-glass.css">
 <link rel="stylesheet" href="../templates/feature-motion.css">
 <style>html { scroll-padding-top: 94px; }
@@ -399,16 +401,60 @@ dialog::backdrop{background:var(--backdrop-overlay);backdrop-filter:blur(7px)}
 .ax-dialog button span { position:absolute; right:10px; top:10px; color:white; background:#000a; border-radius:50%; font:22px/36px Arial,sans-serif; width:36px; }
 .ax-paused .ax-card { transition:none; }
 </style>
+<style>
+.hero-links,.hero-links>*, .locale summary,#tour:not([hidden]){display:flex;align-items:center;gap:9px}
+.hero-links{margin-top:clamp(16px,2cqw,29px)}
+.hero-links>*,.locale summary,#tour button{padding:10px 17px;border:1px solid var(--border-strong);background:var(--bg-glass-strong);color:var(--text-primary);font:600 14px/1.4 var(--font-sans);border-radius:30px;text-decoration:none;cursor:pointer}
+.hero-links button{background:var(--btn-primary-bg);color:var(--btn-primary-text);border-color:transparent}
+.hero-links button:hover{background:var(--btn-primary-hover)}
+.hero-links a:hover,.locale summary:hover,.locale[open] summary,#tour button:hover{border-color:var(--accent);color:var(--accent-strong)}
+.locale{position:relative}
+.locale summary{padding:9px 12px;gap:6px;list-style:none}
+.locale summary::-webkit-details-marker{display:none}
+.locale summary::after{content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.4px 1.4px 0;margin:-3px 2px 0}
+.locale[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.locale>div,#tour{border:1px solid var(--border-strong);background:var(--bg-glass-strong);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 36px #0003,inset 0 1px #ffffff14;border-radius:18px;padding:6px}
+.locale>div{position:absolute;top:calc(100% + 10px);right:0;min-width:194px;background:color-mix(in srgb,var(--bg-base) 92%,transparent)}
+.locale button{display:flex;width:100%;justify-content:space-between;text-align:left;color:var(--text-primary);padding:10px 12px;background:transparent;border-radius:12px;font-weight:500;white-space:nowrap}
+.locale button[aria-pressed=true]::after{content:"✓"}
+.locale button:hover,.locale button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent-strong)}
+#tour{position:fixed;z-index:8;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:96vw;gap:5px;border-radius:26px}
+[data-tour].exhibit{border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 14%,transparent)}
+#tour span{margin:0 10px;font:600 14px/1.3 var(--font-sans);min-width:min(175px,38vw)}
+#tour button{padding:0;width:38px;height:38px;flex:none;font-size:17px}
+@media(max-width:1000px){.topbar .brand{font-size:0;gap:0}}
+@media(max-width:735px){#play span,#quick-search span{display:none}#play,#quick-search{padding:10px}.topbar .controls{gap:10px}}
+@media(max-width:580px){.hero p{letter-spacing:0;font-size:3.3cqw}.hero-links>*{font-size:13px;padding:9px 14px}.topbar nav,.topbar .controls{gap:7px}.locale summary{padding:9px;gap:4px}.controls a[href="#themes"]{display:none}}
+@media(max-width:430px){.controls a[href="#motion"]{display:none}.locale>div{right:-30px}}
+@media(max-width:365px){.controls a[href="#guide"]{display:none}.topbar .controls{gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-links>*,.locale summary,#tour button{transition:transform .18s,background .18s,border-color .18s}
+  .hero-links>*:active,.locale summary:active,#tour button:active{transform:scale(.975)}
+  .locale[open]>div,#tour:not([hidden]){animation:enter-panel .18s ease-out}
+  @keyframes enter-panel{from{opacity:0;translate:0 5px}}
+}
+</style>
 </head>
 <body>
 <header class="hero" id="cover">
 <div class="lockup"><div class="hero-copy"><div class="overline"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 16C11 7 6 5 1.5 4.2C1 11 4 15 9 16C2 17 6 24 10 24L8 28Q14 24 15 17ZM17 16C21 7 26 5 30.5 4.2C31 11 28 15 23 16C30 17 26 24 22 24L24 28Q18 24 17 17Z"/><path d="M16 21V14Q16 9 12 7M16 14Q16 9 20 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg> AGENT SKILL <i></i> V2</div>
 <h1>Liquid <em>Glass</em><br>Studio UI</h1>
-<p>七套主题 · 六个交互展台 · 九种微动效</p></div><svg class="papillon" viewBox="0 0 600 420" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="silk-fore" gradientUnits="userSpaceOnUse" cx="34" cy="4" r="269"><stop offset="0%" stop-color="currentColor" stop-opacity="0.13"/><stop offset="14%" stop-color="currentColor" stop-opacity="0.53"/><stop offset="34%" stop-color="currentColor" stop-opacity="0.99"/><stop offset="49%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.95"/><stop offset="62%" stop-color="currentColor" stop-opacity="0.74"/><stop offset="82%" stop-color="currentColor" stop-opacity="0.28"/><stop offset="98%" stop-color="currentColor" stop-opacity="0.06"/></radialGradient><radialGradient id="silk-rear" gradientUnits="userSpaceOnUse" cx="37" cy="18" r="158"><stop offset="0%" stop-color="currentColor" stop-opacity="0.11"/><stop offset="18%" stop-color="currentColor" stop-opacity="0.54"/><stop offset="42%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.96"/><stop offset="68%" stop-color="currentColor" stop-opacity="0.7"/><stop offset="87%" stop-color="currentColor" stop-opacity="0.23"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></radialGradient><radialGradient id="silk-edge" gradientUnits="userSpaceOnUse" cx="8" cy="1" r="306"><stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/><stop offset="37%" stop-color="currentColor" stop-opacity="0.33"/><stop offset="68%" stop-color="currentColor" stop-opacity="0.09"/><stop offset="96%" stop-color="currentColor" stop-opacity="0.55"/><stop offset="100%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.75"/></radialGradient><radialGradient id="silk-inside" gradientUnits="userSpaceOnUse" cx="19" cy="3" r="199"><stop offset="0%" stop-color="var(--bg-base)" stop-opacity="0.87"/><stop offset="15%" stop-color="var(--bg-base)" stop-opacity="0.37"/><stop offset="45%" stop-color="var(--bg-base)" stop-opacity="0"/><stop offset="100%" stop-color="var(--bg-base)" stop-opacity="0"/></radialGradient><radialGradient id="silk-floss" gradientUnits="userSpaceOnUse" cx="6" cy="7" r="114"><stop offset="0%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.56"/><stop offset="36%" stop-color="currentColor" stop-opacity="0.48"/><stop offset="95%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="silk-sheer" gradientUnits="userSpaceOnUse" cx="166" cy="-122" r="180"><stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.23"/><stop offset="61%" stop-color="var(--text-primary)" stop-opacity="0.02"/><stop offset="100%" stop-color="var(--text-primary)" stop-opacity="0"/></radialGradient><linearGradient id="silk-body"><stop stop-color="currentColor"/><stop offset=".18" stop-color="var(--bg-base)"/><stop offset=".68" stop-color="var(--bg-base)"/><stop offset="1" stop-color="currentColor"/></linearGradient><clipPath id="silk-clip"><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z"/><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z"/></clipPath><filter id="silk-dust" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".85" numOctaves="2" seed="32" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="2.7" intercept="-.91"/></feComponentTransfer></filter><g id="silk-pair"><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="var(--bg-base)" opacity="1" /><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="url(#silk-edge)" opacity="0.78" /><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="none" opacity="0.76" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18 C102 29 164 9 171 27 C180 49 143 46 127 42 Q54 31 12 18Z" fill="url(#silk-rear)" opacity="1" /><path d="M16 22 Q96 39 153 48 Q161 70 137 66 C106 62 83 39 16 22Z" fill="url(#silk-rear)" opacity="1" /><path d="M16 25 C101 50 102 65 132 69 C132 92 101 79 90 67 Q54 38 16 25Z" fill="url(#silk-rear)" opacity="1" /><path d="M14 27 C52 45 78 59 97 80 C92 99 78 97 63 77 Q35 46 14 27Z" fill="url(#silk-rear)" opacity="1" /><path d="M11 29 C49 62 62 82 75 92 C49 110 42 71 11 29Z" fill="url(#silk-rear)" opacity="1" /><path d="M10 33 C29 59 33 74 44 86 Q31 90 23 74 Q17 62 10 33Z" fill="url(#silk-rear)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="var(--bg-base)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-edge)" opacity="0.73" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="none" opacity="0.76" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 -10 C49 -86 127 -119 197 -137 C147 -112 75 -109 9 -10Z" fill="url(#silk-fore)" opacity="1" /><path d="M12 -8 C56 -80 128 -99 156 -109 Q140 -100 145 -87 C107 -83 40 -39 12 -8Z" fill="url(#silk-fore)" opacity="1" /><path d="M147 -88 C140 -103 161 -111 178 -118 Q211 -130 249 -149 C226 -123 182 -102 147 -88Z" fill="url(#silk-fore)" opacity="1" /><path d="M150 -84 C185 -94 214 -111 241 -132 Q215 -91 168 -74 Q164 -85 150 -84Z" fill="url(#silk-fore)" opacity="1" /><path d="M8 -4 C57 -52 118 -81 142 -83 Q150 -66 129 -51 Q83 -48 8 -4Z" fill="url(#silk-fore)" opacity="1" /><path d="M133 -51 Q149 -65 147 -81 Q165 -83 168 -71 Q199 -84 224 -103 C209 -78 170 -59 133 -51Z" fill="url(#silk-fore)" opacity="1" /><path d="M9 1 Q95 -50 131 -47 Q157 -52 210 -74 C189 -46 142 -31 107 -26 Q55 -20 9 1Z" fill="url(#silk-fore)" opacity="1" /><path d="M10 5 C76 -23 128 -19 197 -47 C163 -7 96 -18 10 5Z" fill="url(#silk-fore)" opacity="1" /><path d="M13 8 C92 -11 161 -8 186 -20 C148 12 88 -2 13 8Z" fill="url(#silk-fore)" opacity="1" /><path d="M22 11 C77 0 127 12 163 0 Q117 23 22 11Z" fill="url(#silk-fore)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-inside)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-sheer)" opacity="1" /><path d="M9 -15Q77 -106 169 -129Q72 -106 9 -15Z" fill="var(--text-primary)" opacity="0.48" /><path d="M14 -5Q117 -75 178 -89Q112 -72 14 -5Z" fill="var(--text-primary)" opacity="0.48" /><path d="M24 -3Q94 -40 174 -56Q101 -38 24 -3Z" fill="var(--text-primary)" opacity="0.48" /><path d="M31 2Q137 -21 165 -30Q132 -18 31 2Z" fill="var(--text-primary)" opacity="0.48" /><path d="M12 18Q74 33 154 37Q62 30 12 18Z" fill="var(--text-primary)" opacity="0.48" /><path d="M16 24Q72 41 127 63Q75 44 16 24Z" fill="var(--text-primary)" opacity="0.48" /><path d="M14 30Q58 60 80 86Q63 63 14 30Z" fill="var(--text-primary)" opacity="0.48" /><path d="M119 113Q121 152 148 177Q117 151 119 113Z" fill="var(--text-primary)" opacity="0.48" /><ellipse transform="translate(246 -134) rotate(-54)" rx="12" ry="3.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(232 -109) rotate(-49)" rx="9" ry="4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(217 -82) rotate(-40)" rx="9" ry="4.7" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(203 -55) rotate(-29)" rx="8.7" ry="4.9" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(188 -29) rotate(-26)" rx="9.4" ry="4.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(166 -9) rotate(-16)" rx="7.8" ry="3.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(183 32) rotate(6)" rx="5.4" ry="8" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(165 56) rotate(20)" rx="5" ry="7.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(143 78) rotate(31)" rx="5.8" ry="8.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(116 93) rotate(58)" rx="5.9" ry="7.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(86 104) rotate(79)" rx="5.3" ry="8.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(61 101) rotate(116)" rx="5" ry="7.9" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(38 88) rotate(136)" rx="4" ry="6.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><g clip-path="url(#silk-clip)"><path d="M5 5Q24 1 13 -23M5 5Q24 2 52 -15M5 5Q24 3 22 -13M5 5Q24 -4 39 -47M5 5Q24 7 48 11M5 5Q24 17 89 63M5 5Q24 -7 58 -62M5 5Q24 2 24 -16M5 5Q24 4 29 -5M5 5Q24 11 43 30M5 5Q24 8 84 15M5 5Q24 5 41 2M5 5Q24 4 27 -3M5 5Q24 1 18 -19M5 5Q24 6 27 3M5 5Q24 12 34 39M5 5Q24 1 15 -22M5 5Q24 13 36 40M5 5Q24 6 41 3M5 5Q24 9 35 22M5 5Q24 9 56 19M5 5Q24 7 35 8M5 5Q24 15 40 55M5 5Q24 5 37 1M5 5Q24 3 23 -12M5 5Q24 10 114 26M5 5Q24 4 36 -4M5 5Q24 -3 78 -44M5 5Q24 -3 51 -40M5 5Q24 11 28 29M5 5Q24 11 50 33M5 5Q24 10 27 24M5 5Q24 7 36 13M5 5Q24 1 19 -19M5 5Q24 12 60 38M5 5Q24 5 91 0M5 5Q24 3 25 -8M5 5Q24 -3 54 -43M5 5Q24 6 27 7M5 5Q24 5 74 0M5 5Q24 -10 56 -81M5 5Q24 0 86 -28M5 5Q24 12 29 38M5 5Q24 15 46 52M5 5Q24 12 25 36M5 5Q24 3 25 -8M5 5Q24 -8 54 -68M5 5Q24 6 45 7M5 5Q24 4 38 -3M5 5Q24 -1 43 -33M5 5Q24 0 76 -25M5 5Q24 6 27 5M5 5Q24 5 28 1M5 5Q24 3 79 -10M5 5Q24 1 41 -20M5 5Q24 10 18 24M5 5Q24 9 43 22M5 5Q24 3 37 -11M5 5Q24 11 95 31M5 5Q24 1 117 -19M5 5Q24 0 23 -27M5 5Q24 -3 32 -41M5 5Q24 6 35 7M5 5Q24 6 51 6M5 5Q24 1 26 -23M5 5Q24 0 115 -28M5 5Q24 3 67 -8M5 5Q24 18 78 69M5 5Q24 5 40 -2M5 5Q24 5 45 -1M5 5Q24 7 114 13M5 5Q24 9 35 22M5 5Q24 7 40 8M5 5Q24 -6 102 -58M5 5Q24 8 26 17M5 5Q24 7 26 8M5 5Q24 13 42 41M5 5Q24 2 44 -16M5 5Q24 21 80 83M5 5Q24 1 42 -20M5 5Q24 13 104 40M5 5Q24 15 43 53M5 5Q24 9 74 21M5 5Q24 8 27 18M5 5Q24 9 37 23M5 5Q24 -1 20 -33M5 5Q24 -5 52 -55M5 5Q24 7 40 10M5 5Q24 8 22 16M5 5Q24 -3 24 -40M5 5Q24 -1 23 -34M5 5Q24 7 42 8M5 5Q24 22 64 90M5 5Q24 9 100 23M5 5Q24 12 76 39M5 5Q24 12 51 39M5 5Q24 14 71 48M5 5Q24 2 61 -17M5 5Q24 12 40 37M5 5Q24 -11 76 -84M5 5Q24 8 22 17M5 5Q24 13 102 41M5 5Q24 7 65 8M5 5Q24 0 86 -28M5 5Q24 2 49 -14M5 5Q24 2 25 -14M5 5Q24 -6 58 -60M5 5Q24 12 26 38M5 5Q24 4 31 -6M5 5Q24 -2 26 -35M5 5Q24 4 25 -7M5 5Q24 8 47 14M5 5Q24 4 31 -7M5 5Q24 1 66 -22M5 5Q24 6 26 4M5 5Q24 11 32 34M5 5Q24 5 30 0M5 5Q24 0 75 -25M5 5Q24 10 20 25M5 5Q24 -4 79 -45M5 5Q24 3 24 -13M5 5Q24 10 48 25M5 5Q24 1 93 -23M5 5Q24 13 31 42M5 5Q24 5 29 -1M5 5Q24 1 14 -22M5 5Q24 12 64 39M5 5Q24 1 57 -21M5 5Q24 9 61 23M5 5Q24 7 29 13M5 5Q24 3 24 -11M5 5Q24 -7 75 -63M5 5Q24 6 47 5M5 5Q24 19 71 75M5 5Q24 18 83 70M5 5Q24 16 60 59M5 5Q24 9 18 23M5 5Q24 12 36 38M5 5Q24 8 20 17M5 5Q24 9 44 19M5 5Q24 4 32 -4M5 5Q24 3 60 -13" fill="none" opacity="1" stroke="url(#silk-floss)" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round"/><rect x="0" y="-161" width="274" height="349" filter="url(#silk-dust)" opacity=".25"/></g><ellipse transform="translate(256 -144) rotate(0)" rx="2.3" ry="2.3" fill="currentColor" opacity="1"/><ellipse transform="translate(243 -115) rotate(0)" rx="2" ry="2" fill="currentColor" opacity="1"/><ellipse transform="translate(230 -88) rotate(0)" rx="3" ry="3" fill="currentColor" opacity="1"/><ellipse transform="translate(224 -75) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(216 -53) rotate(0)" rx="2.7" ry="2.7" fill="currentColor" opacity="1"/><ellipse transform="translate(213 -45) rotate(0)" rx="1.4" ry="1.4" fill="currentColor" opacity="1"/><ellipse transform="translate(202 -23) rotate(0)" rx="3.3" ry="3.3" fill="currentColor" opacity="1"/><ellipse transform="translate(197 -17) rotate(0)" rx="1.65" ry="1.65" fill="currentColor" opacity="1"/><ellipse transform="translate(179 -2) rotate(0)" rx="2.4" ry="2.4" fill="currentColor" opacity="1"/><ellipse transform="translate(171 2) rotate(0)" rx="1.45" ry="1.45" fill="currentColor" opacity="1"/><ellipse transform="translate(188 40) rotate(0)" rx="2" ry="2" fill="currentColor" opacity="1"/><ellipse transform="translate(180 49) rotate(0)" rx="2.6" ry="2.6" fill="currentColor" opacity="1"/><ellipse transform="translate(166 68) rotate(0)" rx="2.7" ry="2.7" fill="currentColor" opacity="1"/><ellipse transform="translate(157 74) rotate(0)" rx="1.5" ry="1.5" fill="currentColor" opacity="1"/><ellipse transform="translate(143 89) rotate(0)" rx="3.3" ry="3.3" fill="currentColor" opacity="1"/><ellipse transform="translate(132 94) rotate(0)" rx="2.2" ry="2.2" fill="currentColor" opacity="1"/><ellipse transform="translate(112 105) rotate(0)" rx="2.8" ry="2.8" fill="currentColor" opacity="1"/><ellipse transform="translate(92 114) rotate(0)" rx="2.8" ry="2.8" fill="currentColor" opacity="1"/><ellipse transform="translate(84 115) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(59 113) rotate(0)" rx="2.3" ry="2.3" fill="currentColor" opacity="1"/><ellipse transform="translate(49 106) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(32 94) rotate(0)" rx="2.1" ry="2.1" fill="currentColor" opacity="1"/><path d="M13 13 C116 27 177 6 191 1 M26 87 Q36 105 43 101 Q51 120 71 113 Q83 128 104 112 Q121 106 134 101 M24 -38 C88 -124 176 -122 243 -154" fill="none" opacity="0.72" stroke="color-mix(in srgb,currentColor 68%,var(--text-primary))" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round"/></g></defs><g transform="translate(287 210) rotate(-8)"><g class="wing left"><use href="#silk-pair" transform="scale(-.9 .94) skewY(-2)"/></g><g class="wing right"><use href="#silk-pair"/></g><path d="M1 -26Q12 -73 52 -94" fill="none" opacity="0.95" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse transform="translate(52 -94) rotate(-28)" rx="4.3" ry="1.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="1"/><g transform="scale(-1.05 .98)"><path d="M1 -26Q12 -73 52 -94" fill="none" opacity="0.95" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse transform="translate(52 -94) rotate(-28)" rx="4.3" ry="1.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="1"/></g><g stroke="currentColor" stroke-width="1.2"><path d="M0 -24C-14 -23 -8 9 -5 14 Q-4 58 0 69Q4 58 5 14C8 9 14 -23 0 -24Z" fill="url(#silk-body)" opacity="1" /><ellipse transform="translate(0 -26) rotate(0)" rx="4.5" ry="5.5" fill="url(#silk-body)" opacity="1"/></g></g></svg></div>
+<p>七套主题 · 六个交互展台 · 九种微动效</p>
+<div class="hero-links">
+  <button id="tour-start" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>24 秒导览</span></button>
+  <a href="https://github.com/Xinqwq/liquid-glass-studio-ui">GitHub ↗</a>
+</div></div><svg class="papillon" viewBox="0 0 600 420" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="silk-fore" gradientUnits="userSpaceOnUse" cx="34" cy="4" r="269"><stop offset="0%" stop-color="currentColor" stop-opacity="0.13"/><stop offset="14%" stop-color="currentColor" stop-opacity="0.53"/><stop offset="34%" stop-color="currentColor" stop-opacity="0.99"/><stop offset="49%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.95"/><stop offset="62%" stop-color="currentColor" stop-opacity="0.74"/><stop offset="82%" stop-color="currentColor" stop-opacity="0.28"/><stop offset="98%" stop-color="currentColor" stop-opacity="0.06"/></radialGradient><radialGradient id="silk-rear" gradientUnits="userSpaceOnUse" cx="37" cy="18" r="158"><stop offset="0%" stop-color="currentColor" stop-opacity="0.11"/><stop offset="18%" stop-color="currentColor" stop-opacity="0.54"/><stop offset="42%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.96"/><stop offset="68%" stop-color="currentColor" stop-opacity="0.7"/><stop offset="87%" stop-color="currentColor" stop-opacity="0.23"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></radialGradient><radialGradient id="silk-edge" gradientUnits="userSpaceOnUse" cx="8" cy="1" r="306"><stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/><stop offset="37%" stop-color="currentColor" stop-opacity="0.33"/><stop offset="68%" stop-color="currentColor" stop-opacity="0.09"/><stop offset="96%" stop-color="currentColor" stop-opacity="0.55"/><stop offset="100%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.75"/></radialGradient><radialGradient id="silk-inside" gradientUnits="userSpaceOnUse" cx="19" cy="3" r="199"><stop offset="0%" stop-color="var(--bg-base)" stop-opacity="0.87"/><stop offset="15%" stop-color="var(--bg-base)" stop-opacity="0.37"/><stop offset="45%" stop-color="var(--bg-base)" stop-opacity="0"/><stop offset="100%" stop-color="var(--bg-base)" stop-opacity="0"/></radialGradient><radialGradient id="silk-floss" gradientUnits="userSpaceOnUse" cx="6" cy="7" r="114"><stop offset="0%" stop-color="color-mix(in srgb,currentColor 68%,var(--text-primary))" stop-opacity="0.56"/><stop offset="36%" stop-color="currentColor" stop-opacity="0.48"/><stop offset="95%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="silk-sheer" gradientUnits="userSpaceOnUse" cx="166" cy="-122" r="180"><stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.23"/><stop offset="61%" stop-color="var(--text-primary)" stop-opacity="0.02"/><stop offset="100%" stop-color="var(--text-primary)" stop-opacity="0"/></radialGradient><linearGradient id="silk-body"><stop stop-color="currentColor"/><stop offset=".18" stop-color="var(--bg-base)"/><stop offset=".68" stop-color="var(--bg-base)"/><stop offset="1" stop-color="currentColor"/></linearGradient><clipPath id="silk-clip"><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z"/><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z"/></clipPath><filter id="silk-dust" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".85" numOctaves="2" seed="32" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="2.7" intercept="-.91"/></feComponentTransfer></filter><g id="silk-pair"><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="var(--bg-base)" opacity="1" /><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="url(#silk-edge)" opacity="0.78" /><path d="M4 9 C38 -2 139 -19 183 14 C208 35 196 54 179 62 Q179 83 156 86 Q154 97 139 103 Q134 109 124 110 C119 129 128 159 151 179 Q130 175 119 151 Q110 127 99 117 Q83 135 72 116 Q51 128 42 105 Q25 107 26 85 C10 75 8 31 4 9Z" fill="none" opacity="0.76" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18 C102 29 164 9 171 27 C180 49 143 46 127 42 Q54 31 12 18Z" fill="url(#silk-rear)" opacity="1" /><path d="M16 22 Q96 39 153 48 Q161 70 137 66 C106 62 83 39 16 22Z" fill="url(#silk-rear)" opacity="1" /><path d="M16 25 C101 50 102 65 132 69 C132 92 101 79 90 67 Q54 38 16 25Z" fill="url(#silk-rear)" opacity="1" /><path d="M14 27 C52 45 78 59 97 80 C92 99 78 97 63 77 Q35 46 14 27Z" fill="url(#silk-rear)" opacity="1" /><path d="M11 29 C49 62 62 82 75 92 C49 110 42 71 11 29Z" fill="url(#silk-rear)" opacity="1" /><path d="M10 33 C29 59 33 74 44 86 Q31 90 23 74 Q17 62 10 33Z" fill="url(#silk-rear)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="var(--bg-base)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-edge)" opacity="0.73" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="none" opacity="0.76" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 -10 C49 -86 127 -119 197 -137 C147 -112 75 -109 9 -10Z" fill="url(#silk-fore)" opacity="1" /><path d="M12 -8 C56 -80 128 -99 156 -109 Q140 -100 145 -87 C107 -83 40 -39 12 -8Z" fill="url(#silk-fore)" opacity="1" /><path d="M147 -88 C140 -103 161 -111 178 -118 Q211 -130 249 -149 C226 -123 182 -102 147 -88Z" fill="url(#silk-fore)" opacity="1" /><path d="M150 -84 C185 -94 214 -111 241 -132 Q215 -91 168 -74 Q164 -85 150 -84Z" fill="url(#silk-fore)" opacity="1" /><path d="M8 -4 C57 -52 118 -81 142 -83 Q150 -66 129 -51 Q83 -48 8 -4Z" fill="url(#silk-fore)" opacity="1" /><path d="M133 -51 Q149 -65 147 -81 Q165 -83 168 -71 Q199 -84 224 -103 C209 -78 170 -59 133 -51Z" fill="url(#silk-fore)" opacity="1" /><path d="M9 1 Q95 -50 131 -47 Q157 -52 210 -74 C189 -46 142 -31 107 -26 Q55 -20 9 1Z" fill="url(#silk-fore)" opacity="1" /><path d="M10 5 C76 -23 128 -19 197 -47 C163 -7 96 -18 10 5Z" fill="url(#silk-fore)" opacity="1" /><path d="M13 8 C92 -11 161 -8 186 -20 C148 12 88 -2 13 8Z" fill="url(#silk-fore)" opacity="1" /><path d="M22 11 C77 0 127 12 163 0 Q117 23 22 11Z" fill="url(#silk-fore)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-inside)" opacity="1" /><path d="M2 -4 C36 -78 90 -116 187 -141 C225 -151 254 -164 263 -155 C273 -144 250 -111 245 -94 Q243 -75 231 -60 Q232 -40 216 -28 Q215 -11 198 -5 Q195 9 174 12 Q119 31 8 15Z" fill="url(#silk-sheer)" opacity="1" /><path d="M9 -15Q77 -106 169 -129Q72 -106 9 -15Z" fill="var(--text-primary)" opacity="0.48" /><path d="M14 -5Q117 -75 178 -89Q112 -72 14 -5Z" fill="var(--text-primary)" opacity="0.48" /><path d="M24 -3Q94 -40 174 -56Q101 -38 24 -3Z" fill="var(--text-primary)" opacity="0.48" /><path d="M31 2Q137 -21 165 -30Q132 -18 31 2Z" fill="var(--text-primary)" opacity="0.48" /><path d="M12 18Q74 33 154 37Q62 30 12 18Z" fill="var(--text-primary)" opacity="0.48" /><path d="M16 24Q72 41 127 63Q75 44 16 24Z" fill="var(--text-primary)" opacity="0.48" /><path d="M14 30Q58 60 80 86Q63 63 14 30Z" fill="var(--text-primary)" opacity="0.48" /><path d="M119 113Q121 152 148 177Q117 151 119 113Z" fill="var(--text-primary)" opacity="0.48" /><ellipse transform="translate(246 -134) rotate(-54)" rx="12" ry="3.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(232 -109) rotate(-49)" rx="9" ry="4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(217 -82) rotate(-40)" rx="9" ry="4.7" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(203 -55) rotate(-29)" rx="8.7" ry="4.9" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(188 -29) rotate(-26)" rx="9.4" ry="4.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(166 -9) rotate(-16)" rx="7.8" ry="3.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(183 32) rotate(6)" rx="5.4" ry="8" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(165 56) rotate(20)" rx="5" ry="7.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(143 78) rotate(31)" rx="5.8" ry="8.2" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(116 93) rotate(58)" rx="5.9" ry="7.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(86 104) rotate(79)" rx="5.3" ry="8.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(61 101) rotate(116)" rx="5" ry="7.9" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><ellipse transform="translate(38 88) rotate(136)" rx="4" ry="6.4" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="0.8"/><g clip-path="url(#silk-clip)"><path d="M5 5Q24 1 13 -23M5 5Q24 2 52 -15M5 5Q24 3 22 -13M5 5Q24 -4 39 -47M5 5Q24 7 48 11M5 5Q24 17 89 63M5 5Q24 -7 58 -62M5 5Q24 2 24 -16M5 5Q24 4 29 -5M5 5Q24 11 43 30M5 5Q24 8 84 15M5 5Q24 5 41 2M5 5Q24 4 27 -3M5 5Q24 1 18 -19M5 5Q24 6 27 3M5 5Q24 12 34 39M5 5Q24 1 15 -22M5 5Q24 13 36 40M5 5Q24 6 41 3M5 5Q24 9 35 22M5 5Q24 9 56 19M5 5Q24 7 35 8M5 5Q24 15 40 55M5 5Q24 5 37 1M5 5Q24 3 23 -12M5 5Q24 10 114 26M5 5Q24 4 36 -4M5 5Q24 -3 78 -44M5 5Q24 -3 51 -40M5 5Q24 11 28 29M5 5Q24 11 50 33M5 5Q24 10 27 24M5 5Q24 7 36 13M5 5Q24 1 19 -19M5 5Q24 12 60 38M5 5Q24 5 91 0M5 5Q24 3 25 -8M5 5Q24 -3 54 -43M5 5Q24 6 27 7M5 5Q24 5 74 0M5 5Q24 -10 56 -81M5 5Q24 0 86 -28M5 5Q24 12 29 38M5 5Q24 15 46 52M5 5Q24 12 25 36M5 5Q24 3 25 -8M5 5Q24 -8 54 -68M5 5Q24 6 45 7M5 5Q24 4 38 -3M5 5Q24 -1 43 -33M5 5Q24 0 76 -25M5 5Q24 6 27 5M5 5Q24 5 28 1M5 5Q24 3 79 -10M5 5Q24 1 41 -20M5 5Q24 10 18 24M5 5Q24 9 43 22M5 5Q24 3 37 -11M5 5Q24 11 95 31M5 5Q24 1 117 -19M5 5Q24 0 23 -27M5 5Q24 -3 32 -41M5 5Q24 6 35 7M5 5Q24 6 51 6M5 5Q24 1 26 -23M5 5Q24 0 115 -28M5 5Q24 3 67 -8M5 5Q24 18 78 69M5 5Q24 5 40 -2M5 5Q24 5 45 -1M5 5Q24 7 114 13M5 5Q24 9 35 22M5 5Q24 7 40 8M5 5Q24 -6 102 -58M5 5Q24 8 26 17M5 5Q24 7 26 8M5 5Q24 13 42 41M5 5Q24 2 44 -16M5 5Q24 21 80 83M5 5Q24 1 42 -20M5 5Q24 13 104 40M5 5Q24 15 43 53M5 5Q24 9 74 21M5 5Q24 8 27 18M5 5Q24 9 37 23M5 5Q24 -1 20 -33M5 5Q24 -5 52 -55M5 5Q24 7 40 10M5 5Q24 8 22 16M5 5Q24 -3 24 -40M5 5Q24 -1 23 -34M5 5Q24 7 42 8M5 5Q24 22 64 90M5 5Q24 9 100 23M5 5Q24 12 76 39M5 5Q24 12 51 39M5 5Q24 14 71 48M5 5Q24 2 61 -17M5 5Q24 12 40 37M5 5Q24 -11 76 -84M5 5Q24 8 22 17M5 5Q24 13 102 41M5 5Q24 7 65 8M5 5Q24 0 86 -28M5 5Q24 2 49 -14M5 5Q24 2 25 -14M5 5Q24 -6 58 -60M5 5Q24 12 26 38M5 5Q24 4 31 -6M5 5Q24 -2 26 -35M5 5Q24 4 25 -7M5 5Q24 8 47 14M5 5Q24 4 31 -7M5 5Q24 1 66 -22M5 5Q24 6 26 4M5 5Q24 11 32 34M5 5Q24 5 30 0M5 5Q24 0 75 -25M5 5Q24 10 20 25M5 5Q24 -4 79 -45M5 5Q24 3 24 -13M5 5Q24 10 48 25M5 5Q24 1 93 -23M5 5Q24 13 31 42M5 5Q24 5 29 -1M5 5Q24 1 14 -22M5 5Q24 12 64 39M5 5Q24 1 57 -21M5 5Q24 9 61 23M5 5Q24 7 29 13M5 5Q24 3 24 -11M5 5Q24 -7 75 -63M5 5Q24 6 47 5M5 5Q24 19 71 75M5 5Q24 18 83 70M5 5Q24 16 60 59M5 5Q24 9 18 23M5 5Q24 12 36 38M5 5Q24 8 20 17M5 5Q24 9 44 19M5 5Q24 4 32 -4M5 5Q24 3 60 -13" fill="none" opacity="1" stroke="url(#silk-floss)" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round"/><rect x="0" y="-161" width="274" height="349" filter="url(#silk-dust)" opacity=".25"/></g><ellipse transform="translate(256 -144) rotate(0)" rx="2.3" ry="2.3" fill="currentColor" opacity="1"/><ellipse transform="translate(243 -115) rotate(0)" rx="2" ry="2" fill="currentColor" opacity="1"/><ellipse transform="translate(230 -88) rotate(0)" rx="3" ry="3" fill="currentColor" opacity="1"/><ellipse transform="translate(224 -75) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(216 -53) rotate(0)" rx="2.7" ry="2.7" fill="currentColor" opacity="1"/><ellipse transform="translate(213 -45) rotate(0)" rx="1.4" ry="1.4" fill="currentColor" opacity="1"/><ellipse transform="translate(202 -23) rotate(0)" rx="3.3" ry="3.3" fill="currentColor" opacity="1"/><ellipse transform="translate(197 -17) rotate(0)" rx="1.65" ry="1.65" fill="currentColor" opacity="1"/><ellipse transform="translate(179 -2) rotate(0)" rx="2.4" ry="2.4" fill="currentColor" opacity="1"/><ellipse transform="translate(171 2) rotate(0)" rx="1.45" ry="1.45" fill="currentColor" opacity="1"/><ellipse transform="translate(188 40) rotate(0)" rx="2" ry="2" fill="currentColor" opacity="1"/><ellipse transform="translate(180 49) rotate(0)" rx="2.6" ry="2.6" fill="currentColor" opacity="1"/><ellipse transform="translate(166 68) rotate(0)" rx="2.7" ry="2.7" fill="currentColor" opacity="1"/><ellipse transform="translate(157 74) rotate(0)" rx="1.5" ry="1.5" fill="currentColor" opacity="1"/><ellipse transform="translate(143 89) rotate(0)" rx="3.3" ry="3.3" fill="currentColor" opacity="1"/><ellipse transform="translate(132 94) rotate(0)" rx="2.2" ry="2.2" fill="currentColor" opacity="1"/><ellipse transform="translate(112 105) rotate(0)" rx="2.8" ry="2.8" fill="currentColor" opacity="1"/><ellipse transform="translate(92 114) rotate(0)" rx="2.8" ry="2.8" fill="currentColor" opacity="1"/><ellipse transform="translate(84 115) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(59 113) rotate(0)" rx="2.3" ry="2.3" fill="currentColor" opacity="1"/><ellipse transform="translate(49 106) rotate(0)" rx="1.6" ry="1.6" fill="currentColor" opacity="1"/><ellipse transform="translate(32 94) rotate(0)" rx="2.1" ry="2.1" fill="currentColor" opacity="1"/><path d="M13 13 C116 27 177 6 191 1 M26 87 Q36 105 43 101 Q51 120 71 113 Q83 128 104 112 Q121 106 134 101 M24 -38 C88 -124 176 -122 243 -154" fill="none" opacity="0.72" stroke="color-mix(in srgb,currentColor 68%,var(--text-primary))" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round"/></g></defs><g transform="translate(287 210) rotate(-8)"><g class="wing left"><use href="#silk-pair" transform="scale(-.9 .94) skewY(-2)"/></g><g class="wing right"><use href="#silk-pair"/></g><path d="M1 -26Q12 -73 52 -94" fill="none" opacity="0.95" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse transform="translate(52 -94) rotate(-28)" rx="4.3" ry="1.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="1"/><g transform="scale(-1.05 .98)"><path d="M1 -26Q12 -73 52 -94" fill="none" opacity="0.95" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse transform="translate(52 -94) rotate(-28)" rx="4.3" ry="1.6" fill="color-mix(in srgb,currentColor 68%,var(--text-primary))" opacity="1"/></g><g stroke="currentColor" stroke-width="1.2"><path d="M0 -24C-14 -23 -8 9 -5 14 Q-4 58 0 69Q4 58 5 14C8 9 14 -23 0 -24Z" fill="url(#silk-body)" opacity="1" /><ellipse transform="translate(0 -26) rotate(0)" rx="4.5" ry="5.5" fill="url(#silk-body)" opacity="1"/></g></g></svg></div>
 </header>
 <div class="topbar"><nav class="shell" aria-label="手册导航">
 <a class="brand" href="#cover" aria-label="回到封面"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 16C11 7 6 5 1.5 4.2C1 11 4 15 9 16C2 17 6 24 10 24L8 28Q14 24 15 17ZM17 16C21 7 26 5 30.5 4.2C31 11 28 15 23 16C30 17 26 24 22 24L24 28Q18 24 17 17Z"/><path d="M16 21V14Q16 9 12 7M16 14Q16 9 20 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg> Liquid Glass</a>
 <div class="controls"><a href="#themes">主题</a><a href="#workbench">工作台</a><a href="#motion">动效</a><a href="#guide">手册</a>
+<details class="locale">
+  <summary aria-label="语言">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+    <span>中</span>
+  </summary>
+  <div><button type="button" value="auto">跟随系统</button><button type="button" value="zh" lang="zh-CN">简体中文</button><button type="button" value="ja" lang="ja">日本語</button><button type="button" value="en" lang="en">English</button></div>
+</details>
 <button type="button" id="quick-search" aria-label="搜索展台与主题" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"/><path d="m11.5 11.5 5 5"/></svg><span>Ctrl K</span></button>
 <button type="button" id="play" aria-label="暂停动效" title="暂停动效和试听"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg><span>暂停动效</span></button></div>
 </nav></div>
@@ -611,11 +657,11 @@ export default function FeatureSection() {
   const [paused, setPaused] = useState(false)
   return (
     &lt;section data-theme=&quot;rose&quot; aria-label=&quot;功能演示&quot;
-      style={{ maxWidth: 840, margin: &#39;auto&#39;, padding: 24, background: &#39;var(--bg-base)&#39; }}&gt;
+      style=&#123;{ maxWidth: 840, margin: &#39;auto&#39;, padding: 24, background: &#39;var(--bg-base)&#39; }}&gt;
       &lt;button type=&quot;button&quot; className=&quot;primary&quot; onClick={() =&gt; setPaused(!paused)}&gt;
         {paused ? &#39;继续动效&#39; : &#39;暂停动效&#39;}
       &lt;/button&gt;
-      &lt;div className=&quot;lgm-grid&quot; style={{ marginTop: 20 }}&gt;
+      &lt;div className=&quot;lgm-grid&quot; style=&#123;{ marginTop: 20 }}&gt;
         &lt;FeatureCard scene=&quot;network&quot; index={1} paused={paused}
           title=&quot;连接素材&quot; description=&quot;把分散的资源汇入同一座工作台。&quot; /&gt;
         &lt;FeatureCard scene=&quot;compose&quot; index={2} paused={paused}
@@ -868,7 +914,7 @@ export default function StudioBar() {
 </ul>
 <h2>延伸阅读</h2>
 <p><a href="../SKILL.md">技能入口</a>　·　<a href="../references/open-source-library-matrix.md">组件选型与兼容性</a>　·　<a href="../references/showcase-3d-image-media.md">3D、图像与音频</a>　·　<a href="../references/review-and-data-workbenches.md">审阅与数据工作台</a></p>
-<p>本目录含 <strong>15 个模板、3 份专题指南、5 个演示资源</strong>，以及 <code>README.md</code>、<code>SKILL.md</code> 和 <code>LICENSE</code>。共 26 个文件。主页独立运行，不依赖项目数据、账户或远程服务。</p>
+<p>技能包包含 <strong>15 个模板、3 份专题指南、5 个演示资源</strong>，以及 <code>README.md</code>、<code>SKILL.md</code> 和 <code>LICENSE</code>。共 26 个文件。主页独立运行，不依赖项目数据、账户或远程服务。</p>
 <p>功能卡片的节奏参考 <a href="https://readme.com/ai">ReadMe AI</a>。本包使用独立绘制的 SVG、Canvas 图形、CSS 动画和通用示例，封面与动图来自本地演示。壁炉微焰与琉璃风铃由 OpenAI Sound 生成，经过电平调整和淡入淡出处理，内嵌于演示页。代码和文档采用 <a href="../LICENSE">MIT 许可</a>，接入的第三方库遵循各自的许可证。</p>
 </div></div></section>
 </main>
@@ -879,6 +925,476 @@ export default function StudioBar() {
 <dialog id="jump" aria-label="快速检索"><input type="search" id="query" aria-label="搜索展台或主题" role="combobox" aria-controls="results" aria-expanded="true" autocomplete="off" placeholder="搜索展台或主题…" autofocus>
 <div id="results" role="listbox" aria-label="搜索结果"></div><small>↑ ↓ 选择　 Enter 确认　 Esc 关闭</small></dialog>
 <div id="toast" role="status"></div>
+<div id="tour" hidden>
+  <span role="status"></span>
+  <button type="button" aria-label="暂停导览">Ⅱ</button>
+  <button type="button" aria-label="下一站">→</button>
+  <button type="button" aria-label="退出导览">×</button>
+</div>
+<script>
+const messages={
+  "七套主题 · 六个交互展台 · 九种微动效": ["テーマ7種 · 体験デモ6種 · マイクロアニメ9種", "7 themes · 6 interactive demos · 9 microinteractions"],
+  "手册导航": ["ガイドの目次", "Guide navigation"],
+  "回到封面": ["表紙に戻る", "Back to cover"],
+  "主题": ["テーマ", "Themes"],
+  "工作台": ["デモ", "Demos"],
+  "动效": ["動き", "Motion"],
+  "手册": ["ガイド", "Guide"],
+  "搜索展台与主题": ["デモとテーマを検索", "Search demos and themes"],
+  "暂停动效": ["動きを停止", "Pause motion"],
+  "暂停动效和试听": ["アニメーションと試聴を一時停止", "Pause motion and audio"],
+  "配色主题": ["カラーテーマ", "Color themes"],
+  "浅樱粉": ["桜ピンク", "Blush"],
+  "千禧粉": ["ミレニアムピンク", "Pop"],
+  "Y2K 黑粉色调": ["Y2K 黒×ピンクの色調", "Y2K Pink shades"],
+  "浅樱粉 · #FFBFF8": ["桜ピンク · #FFBFF8", "Blush · #FFBFF8"],
+  "千禧粉 · #F54299": ["ミレニアムピンク · #F54299", "Pop · #F54299"],
+  "瓷白极简": ["白磁", "Porcelain"],
+  "汝窑天青": ["汝窯の青磁", "Celadon"],
+  "宣纸朱砂": ["和紙と朱", "Washi & Seal"],
+  "青林护眼": ["抹茶グリーン", "Matcha Sage"],
+  "暮紫星夜": ["宵の紫", "Carbon Violet"],
+  "黑金曜石": ["黒曜と金", "Obsidian Gold"],
+  "Y2K 黑粉": ["Y2K 黒×ピンク", "Y2K Pink"],
+  "切换主题": ["テーマを切り替え", "Switch themes"],
+  "交互工作台": ["体験デモ", "Interactive demos"],
+  "模型": ["3D", "3D"],
+  "试听": ["試聴", "Audio"],
+  "数字": ["数値", "Data"],
+  "图集": ["画像", "Gallery"],
+  "审阅": ["レビュー", "Review"],
+  "阅读": ["文書", "Docs"],
+  "跳到演示": ["デモへ移動", "Jump to a demo"],
+  "模型展台": ["3D ビューア", "3D viewer"],
+  "星环之心立体吊坠，拖动或方向键旋转，加减号缩放，Home 复位": ["ハートのペンダント「星の軌道」。ドラッグか矢印キーで回転、＋と−で拡大・縮小、Home でリセット", "Orbit Heart pendant. Drag or use the arrow keys to rotate, + and − to zoom, and Home to reset."],
+  "放大模型": ["モデルを拡大", "Zoom in"],
+  "缩小模型": ["モデルを縮小", "Zoom out"],
+  "复位模型": ["モデルをリセット", "Reset model"],
+  "拖动旋转 · 滚轮缩放": ["ドラッグで回転 · ホイールでズーム", "Drag to rotate · Scroll to zoom"],
+  "模型动画进度": ["アニメーションの再生位置", "Animation timeline"],
+  "暂停": ["一時停止", "Pause"],
+  "模型动作": ["モデルの動き", "Model motion"],
+  "旋转": ["回転", "Spin"],
+  "律动": ["鼓動", "Pulse"],
+  "线框": ["ワイヤー", "Wireframe"],
+  "切换模型动画倍速": ["アニメーションの再生速度を切り替え", "Change animation speed"],
+  "波形试听": ["波形プレーヤー", "Waveform player"],
+  "试听音源": ["試聴する音源", "Audio source"],
+  "火焰": ["炎", "Fire"],
+  "风铃": ["風鈴", "Chimes"],
+  "选择本机音频，限 3 分钟、10 MB，文件只在本页处理": ["端末の音声ファイルを選択。3 分以内、10 MB 以下。処理はこのページ内で完結します", "Choose an audio file up to 3 minutes and 10 MB. Your file stays in this browser tab."],
+  "选择本机短音频": ["端末から短い音声を選択", "Choose a short audio file"],
+  "本地": ["端末", "File"],
+  "壁炉微焰": ["暖炉の炎", "Hearth"],
+  "音频播放位置": ["音声の再生位置", "Playback position"],
+  "静音预览": ["無音プレビュー", "Muted preview"],
+  "播放声音": ["音声を再生", "Play audio"],
+  "播放": ["再生", "Play"],
+  "循环播放": ["ループ再生", "Loop"],
+  "音量": ["音量", "Volume"],
+  "点击播放才会出声，拖动波形可跳转。": ["再生を押すと音が出ます。波形をドラッグして移動できます。", "Press Play for sound. Drag the waveform to seek."],
+  "数字动画": ["数値アニメーション", "Animated stats"],
+  "作品浏览量": ["作品の閲覧数", "Views"],
+  "收藏次数": ["お気に入り数", "Saves"],
+  "下载次数": ["ダウンロード数", "Downloads"],
+  "统计周期": ["集計期間", "Date range"],
+  "7 天": ["7日", "7 days"],
+  "14 天": ["14日", "14 days"],
+  "30 天": ["30日", "30 days"],
+  "近 14 天": ["過去14日間", "Last 14 days"],
+  "演示数据": ["サンプルデータ", "Sample data"],
+  "查看单日数据": ["日別データを表示", "Daily values"],
+  "第 1 天": ["1日目", "Day 1"],
+  "拖过曲线查看单日数值": ["グラフをなぞって日別の値を確認", "Drag along the curve to see each day"],
+  "重播数字": ["数値の動きを再生", "Replay"],
+  "图像画廊": ["画像ギャラリー", "Poster gallery"],
+  "海报集，点侧边海报切换，点中央海报放大": ["ポスター集。左右のポスターで切り替え、中央のポスターで拡大", "Select a side poster to bring it forward. Select the center poster to zoom in."],
+  "拖动分界线比较两幅作品": ["境界線をドラッグして 2 作品を比較", "Drag the divider to compare two posters"],
+  "上一张海报": ["前のポスター", "Previous poster"],
+  "下一张海报": ["次のポスター", "Next poster"],
+  "A/B 对比": ["A/B 比較", "Compare A/B"],
+  "放大当前海报": ["表示中のポスターを拡大", "Zoom in on this poster"],
+  "海报大图预览": ["ポスターの拡大表示", "Poster preview"],
+  "关闭大图预览": ["拡大表示を閉じる", "Close preview"],
+  "审阅反馈": ["作品レビュー", "Review"],
+  "审阅视图": ["レビューの表示形式", "Review layout"],
+  "卡片": ["カード", "Cards"],
+  "表格": ["表", "Table"],
+  "只看待审": ["未確認のみ", "Pending only"],
+  "已审": ["確認済み", "Reviewed"],
+  "审阅进度": ["レビューの進捗", "Review progress"],
+  "逐项确认，完成后会撒下彩带": ["すべて確認すると紙吹雪が舞います", "Approve all three for confetti"],
+  "重新演示": ["もう一度", "Reset"],
+  "富文档": ["文書ビューア", "Document reader"],
+  "预览": ["プレビュー", "Preview"],
+  "文档视图": ["文書の表示形式", "Document view"],
+  "复制代码": ["コードをコピー", "Copy code"],
+  "主题如何同步到展台？": ["デモのテーマが連動する仕組みは？", "How do demos follow the theme?"],
+  "在页面根元素切换主题。界面读取 CSS 变量，画布从同一套配色里取色。": ["ページのルート要素でテーマを切り替えます。UI は CSS 変数を読み取り、キャンバスも同じ配色を使います。", "Set the theme on the root element. The UI reads CSS variables and the canvas draws from the same palette."],
+  "放大主题流程图": ["テーマのフロー図を拡大", "Enlarge diagram"],
+  "主题传给玻璃面板、三维舞台和波形进度": ["ガラスパネル、3D シーン、波形の再生位置にテーマを反映", "The theme updates the glass panel, 3D scene and waveform."],
+  "玻璃面板": ["ガラスパネル", "Glass panel"],
+  "三维舞台": ["3D シーン", "3D scene"],
+  "波形进度": ["再生位置", "Waveform"],
+  "示例文档 · 主题联动": ["サンプル文書 · テーマの連動", "Sample doc · Theme sync"],
+  "放大流程图 ↗": ["図を拡大 ↗", "Enlarge diagram ↗"],
+  "主题联动": ["テーマの連動", "Theme sync"],
+  "关闭": ["閉じる", "Close"],
+  "主题联动流程图": ["テーマ連動のフロー図", "Theme sync diagram"],
+  "微动效图鉴": ["マイクロアニメ図鑑", "Microinteractions"],
+  "节点汇流": ["ノードの合流", "Converging paths"],
+  "光点沿着六条路径，汇入界面中枢。": ["6 本の経路を走る光が中心に集まります。", "Six points of light trace paths to the center."],
+  "流式编写": ["文章の生成", "Live draft"],
+  "逐段写入内容，在落笔处亮起星芒。": ["文章が少しずつ現れ、書き進める先がきらめきます。", "Text fills in line by line, with a spark at the tip."],
+  "版本同步": ["バージョンの同期", "Version sync"],
+  "合并变更，逐个确认文件已更新。": ["変更を統合し、ファイルごとに更新を確認します。", "A check appears beside each file as changes merge."],
+  "对话回声": ["会話の応答", "Chat reply"],
+  "提问轻轻抬起，回复气泡随之弹出。": ["質問が少し浮き上がり、返信の吹き出しが弾みます。", "The question lifts and a reply pops up below."],
+  "活动记录": ["アクティビティ", "Activity feed"],
+  "每次滚动一行，为阅读留出停顿。": ["1 行ずつスクロールし、読める長さの間を置きます。", "The list pauses after each row so you can read it."],
+  "参数微调": ["パラメーター調整", "Fine tuning"],
+  "三条滑轨错开节拍，演示参数变化。": ["3 本のスライダーが順に動き、値の変化を示します。", "Three sliders move in sequence as settings change."],
+  "行内校对": ["文章の校正", "Inline edits"],
+  "标出可疑文字，修订后收起波浪线。": ["気になる箇所に波線を引き、修正後に消します。", "A wavy underline clears as the text is fixed."],
+  "逐行审查": ["項目別の採点", "Score review"],
+  "扫描带逐行移动，聚焦当下的评分。": ["ハイライトが 1 行ずつ移り、採点中の項目を示します。", "A highlight moves from one score to the next."],
+  "终端回显": ["ターミナル出力", "Terminal output"],
+  "光标跟随输入，构建完成后显示结果。": ["入力に合わせてカーソルが進み、ビルド結果が表示されます。", "The cursor tracks each letter until the build finishes."],
+  "使用手册": ["ご利用ガイド", "User guide"],
+  "回到顶部 ↑": ["ページ上部へ ↑", "Back to top ↑"],
+  "开始使用": ["はじめに", "Getting started"],
+  "交给编程助手": ["コーディング支援 AI で使う", "Use with a coding assistant"],
+  "把整个": ["スキル用のディレクトリに", "Place the entire"],
+  "文件夹放到一个技能目录里，确认下一层直接能看到": ["フォルダを丸ごと置きます。直下に必要なのは", "folder in a skills directory. The first file you should see inside it is"],
+  "。从仓库压缩包解压时，先去掉文件夹名末尾的": ["です。ZIP から解凍したフォルダの末尾に付く、削除対象の文字列は", ". If you downloaded the repository as a ZIP, remove the folder suffix"],
+  "使用环境": ["利用環境", "Environment"],
+  "技能入口": ["スキルの配置先", "Skill path"],
+  "在新会话中粘贴这段话。写清要动的区域，也写清要保留的行为。": ["新しいチャットに次の指示を貼り付けます。変更する範囲と残す機能を明記してください。", "Paste this prompt into a new chat. Specify the area to change and what should stay the same."],
+  "用 liquid-glass-studio-ui 给现有首页做一个 Y2K 黑粉功能区，采用 rose 主题。只放节点汇流、流式编写、对话回声和活动记录四张卡。桌面两列，手机一列。保留现有导航、接口和正文，提供暂停按钮，系统减少动态效果时显示静态图。完成后检查键盘操作和窄屏排版。": ["liquid-glass-studio-ui を使い、既存のトップページに Y2K 黒×ピンクの機能紹介を追加してください。テーマは rose で、カードは「ノードの合流」「文章の生成」「会話の応答」「アクティビティ」の 4 枚だけ。PC は 2 列、スマホは 1 列にしてください。ナビゲーション、API、本文はそのまま残し、一時停止ボタンを付けてください。端末で視差効果を減らす設定が有効なら静止画を表示し、最後にキーボード操作と狭い画面でのレイアウトを確認してください。", "Use liquid-glass-studio-ui to add a Y2K Pink feature section to the homepage with the rose theme. Include four cards only — Converging paths, Live draft, Chat reply and Activity feed. Use two columns on desktop and one on mobile. Keep the navigation, APIs and page copy intact. Add a pause button and show static illustrations when reduced motion is enabled. Test keyboard navigation and narrow screens."],
+  "直接写进 React": ["React に直接組み込む", "Use directly in React"],
+  "已有 React + TypeScript 项目时，先从": ["React + TypeScript のプロジェクトに追加する場合、", "In a React + TypeScript project, open"],
+  "复制": ["からコピーするのは", "and copy"],
+  "和": ["と", "and"],
+  "到": ["の 3 ファイルです。保存先は", "to"],
+  "。以下示例可放入": ["です。次のコードを", ". Put the example below in"],
+  "，然后在原首页挂载": ["に保存し、既存のトップページに配置するのは", ", then mount"],
+  "。黑粉主题只作用于这个区块，无需另外安装动画库。": ["です。黒×ピンクはこのセクションだけに適用されます。アニメーションライブラリの追加は不要です。", " on the homepage. Y2K Pink applies only to this section. No animation library is required."],
+  "\u003csection data-theme=\"rose\" aria-label=\"功能演示\"": ["\u003csection data-theme=\"rose\" aria-label=\"機能デモ\"", "\u003csection data-theme=\"rose\" aria-label=\"Feature demo\""],
+  "{paused ? '继续动效' : '暂停动效'}": ["{paused ? '動きを再開' : '動きを停止'}", "{paused ? 'Resume motion' : 'Pause motion'}"],
+  "title=\"连接素材\" description=\"把分散的资源汇入同一座工作台。\" />": ["title=\"素材をまとめる\" description=\"各所にある素材を一つの作業スペースに集めます。\" />", "title=\"Connect assets\" description=\"Bring your files together in one workspace.\" />"],
+  "title=\"撰写说明\" description=\"从第一段草稿开始整理作品信息。\" />": ["title=\"説明を書く\" description=\"下書きから作品の情報を整理します。\" />", "title=\"Write a description\" description=\"Start documenting your work with a first draft.\" />"],
+  "title=\"收集反馈\" description=\"每条建议都能回到它对应的作品。\" />": ["title=\"感想を集める\" description=\"寄せられた意見から対象の作品をたどれます。\" />", "title=\"Collect feedback\" description=\"Keep each comment with the work it refers to.\" />"],
+  "title=\"查看记录\" description=\"从时间线里找回最近的修改。\" />": ["title=\"履歴を見る\" description=\"タイムラインで最近の変更を振り返ります。\" />", "title=\"View history\" description=\"Find recent changes in the timeline.\" />"],
+  "已有卡片外壳时，只取": ["既存のカードに組み込むときに必要な部分は", "If you already have a card layout, use just"],
+  "。组件自动引入": ["だけです。コンポーネントが自動で読み込むスタイルは", ". The component imports"],
+  "。基础样式包含": ["。基本スタイルには", ". The base stylesheet includes rules for"],
+  "、按钮和全局减弱动效规则，接入已有设计系统时可只取字体、圆角和主题变量，改用宿主按钮并保留原有全局样式。": ["、ボタン、動きを抑える共通ルールが含まれます。すでにデザインシステムがあれば、フォント、角丸、テーマ変数だけを取り込み、ボタンや全体のスタイルは既存のものを使えます。", ", buttons and reduced motion. To keep your design system intact, bring over only the font, radius and theme variables and use your own buttons and global styles."],
+  "七套主题": ["7 種類のテーマ", "Seven themes"],
+  "Y2K 黑粉 · 一套主题，两种粉色": ["Y2K 黒×ピンク · ひとつのテーマに 2 色のピンク", "Y2K Pink · One theme, two shades"],
+  "选中「Y2K 黑粉」后，在配色区右侧切换": ["「Y2K 黒×ピンク」で選べるのは", "Choose Y2K Pink and use the controls on the right to switch between"],
+  "。也可以按": ["の 2 色です。配色欄の右側で切り替えるか、", ". You can also press"],
+  "搜索色名或色号。两款共用纯黑底、黑色玻璃和冷银高光，标题、按钮、模型反光、波形、曲线和彩带跟随选色。": ["で色名やカラーコードを検索します。いずれも漆黒の背景、黒いガラス、銀色のハイライトが共通です。見出し、ボタン、モデルの反射、波形、グラフ、紙吹雪には選んだ色が反映されます。", "to search by color name or hex code. Both shades pair a black background and dark glass with silver highlights. Your choice carries through to headings, buttons, reflections, waveforms, charts and confetti."],
+  "主页初次打开使用浅樱粉。浏览器允许本地存储时，主页会记住上次选的粉色。React 模板默认瓷白，": ["初回は桜ピンクです。ブラウザーでローカルストレージが有効なら前回のピンクを記憶します。React テンプレートの初期設定は白磁です。", "This page starts in Blush and remembers your last shade if local storage is available. The React templates default to Porcelain. "],
+  "选中黑粉后显示同一组色钮。局部使用时，": ["でも黒×ピンクを選ぶと同じ 2 色が現れます。一部にだけ適用する場合は、", "shows both shades when you select Y2K Pink. For a single section, use "],
+  "对应浅樱粉，": ["で桜ピンク、", "for Blush and "],
+  "对应千禧粉。": ["でミレニアムピンクを指定します。", "for Pop."],
+  "底色": ["背景色", "Base"],
+  "强调色": ["アクセント", "Accent"],
+  "适合的页面": ["おすすめの用途", "Best for"],
+  "工具面板、数据视图": ["ツールパネル、データ表示", "Tools and data views"],
+  "图录、轻量编辑器": ["図録、軽量エディター", "Catalogs and lightweight editors"],
+  "长文、档案与叙事页": ["長文、資料、物語", "Long reads, archives and stories"],
+  "阅读、批注与审阅": ["閲覧、注釈、レビュー", "Reading, annotation and review"],
+  "代码与夜间工作台": ["コード編集、夜間作業", "Coding and evening work"],
+  "作品集、藏品展台": ["ポートフォリオ、コレクション", "Portfolios and collections"],
+  "动效展示、创意工具": ["アニメーション、制作ツール", "Motion demos and creative tools"],
+  "接入七色切换条，记住用户上一次的选择": ["7 色のテーマ切り替えと選択の保存", "Add the theme switcher and remember the last choice"],
+  "在基础样式之外，同目录放入": ["基本スタイルと同じディレクトリに置くファイルは", "Alongside the base stylesheet, add"],
+  "。使用项目已有的包管理器，以下以 npm 为例。": ["。プロジェクトのパッケージマネージャーをお使いください。以下は npm の例です。", ". Use your project’s package manager. The examples use npm."],
+  "在应用壳层调用一次": ["アプリの最上位で一度だけ呼び出すのは", "In your app shell, make one call to"],
+  "。如果希望上面的四张卡跟随顶栏切换，移除": ["。上の 4 枚のカードをトップバーと連動させるには、", ". To sync the four cards with the top bar, let"],
+  "上固定的": ["に固定した", "inherit the theme by removing its"],
+  "属性，让它继承根元素的主题。已保存的主题优先于第二个参数。首屏使用相同的 HTML 默认值，将": ["属性を外し、ルート要素のテーマを継承させます。保存済みのテーマは第 2 引数より優先されます。初期表示には同じ HTML 既定値を使います。", "attribute. A saved preference overrides the second argument. Use the same default in HTML. Put the"],
+  "ThemeStrip 顶部的同步脚本": ["ThemeStrip 冒頭の同期スクリプト", "startup script from ThemeStrip"],
+  "放入": ["の挿入先は", "in"],
+  "，并保持存储键": ["です。ストレージキーは", ". Use the storage key"],
+  "一致。已有存储值需通过白名单校验。": ["に統一し、保存された値は許可リストで検証します。", "and validate stored values against the list of supported themes."],
+  "CSS 从根元素继承颜色。给 3D、声波及 Markdown 组件显式传入": ["CSS はルート要素の色を継承します。3D、波形、Markdown の各コンポーネントに明示的に渡すのは", "CSS inherits colors from the root. For 3D, audio and Markdown components, explicitly pass"],
+  "，并将": ["です。また、", ". Pass"],
+  "传给使用它们的外部组件。语言条": ["はそれぞれを使う外部コンポーネントに渡します。言語切り替えの", "to the components that need them. The language picker"],
+  "只负责选择，翻译与持久化交给宿主。": ["は選択だけを担当します。翻訳と選択の保存はアプリ側で行います。", "handles selection. Your app handles translation and storage."],
+  "动效图鉴": ["マイクロアニメ図鑑", "Motion guide"],
+  "让标题留在原地，让插图讲清楚一个动作。": ["見出しは固定し、ひとつの動作をイラストで伝えます。", "Keep the heading still. Let the illustration show one action."],
+  "把一个循环拆成等待、变化和结果停留三段。比如终端先留出提示符，逐字键入，最后让结果停一会儿，眼睛才跟得上。": ["1 周を待機、変化、結果表示の 3 段階に分けます。ターミナルなら、最初にプロンプトを見せ、1 文字ずつ入力し、最後に結果をしばらく表示すると目で追いやすくなります。", "Give each loop a pause before the action and a moment to read the result. In the terminal, for instance, show the prompt, type the command letter by letter, then hold the output on screen."],
+  "画面": ["表現", "What happens"],
+  "可以用在哪里": ["用途", "Where to use it"],
+  "六路光点沿圆角线路汇入中心": ["6 つの光点が角の丸い経路を通って中心へ集まる", "Six lights follow curved paths to the center"],
+  "插件、资源接入": ["プラグイン、素材の取り込み", "Plugins and asset imports"],
+  "色条沿文本行展开，句尾闪过星芒": ["行に沿って色が広がり、文末がきらめく", "Color fills each line and a spark flashes at the end"],
+  "辅助写作、草稿生成": ["執筆支援、下書き生成", "Writing tools and drafts"],
+  "文件旁依次出现确认勾": ["ファイルの横に順にチェックが付く", "Checkmarks appear beside files in sequence"],
+  "导出、版本合并": ["書き出し、バージョンの統合", "Exports and merges"],
+  "上方提问轻摆，下方气泡回弹、三点起伏": ["質問が揺れ、返信の吹き出しが弾んで 3 つの点が上下する", "The question lifts, the reply bounces and three dots pulse"],
+  "帮助中心、问答入口": ["ヘルプ、質問の受付", "Help centers and Q&A"],
+  "表头固定，记录逐行上移并短暂停留": ["見出しを固定し、履歴が 1 行ずつ上がって少し止まる", "The header stays in place as rows move up and pause"],
+  "日志、近期动态": ["ログ、最近の動き", "Logs and recent activity"],
+  "三个滑块交错移动": ["3 つのスライダーが時間差で動く", "Three sliders move at staggered intervals"],
+  "参数、偏好设置": ["パラメーター、環境設定", "Settings and preferences"],
+  "波浪线标出片段，星芒扫过修订处": ["該当箇所に波線が付き、修正部分に光が走る", "A wavy line marks the text and a spark passes over the edit"],
+  "文本校对、格式检查": ["文章校正、書式確認", "Proofreading and format checks"],
+  "高亮带逐行扫过分数": ["ハイライトが 1 行ずつ点数をなぞる", "A highlight passes over each score"],
+  "质量评估、检查清单": ["品質評価、チェックリスト", "Quality checks and checklists"],
+  "等宽字符逐个露出，光标跟随，最后回显结果": ["等幅文字が 1 文字ずつ現れ、カーソルが進み、最後に結果が表示される", "Monospaced letters appear under the cursor, followed by the result"],
+  "命令行、构建流程": ["コマンドライン、ビルド", "Terminals and builds"],
+  "组合": ["組み合わせ", "Composition"],
+  "接收": ["の必須項目は", "takes"],
+  "，可传": ["。任意で指定できるのは", ", with optional"],
+  "按可用宽度排版，单独使用": ["は幅に応じて配置を調整します。既存のカード枠には", "adapts to the available width. Use"],
+  "可沿用已有卡框。": ["を単独で組み込めます。", "to keep your own card layout."],
+  "节奏": ["リズム", "Timing"],
+  "主循环为 4.8 秒，轨迹和星芒用 2.4 秒，气泡里的点用 1.2 秒。节点和滑块错开相位，列表复制一段数据来衔接首尾。": ["基本周期は 4.8 秒、軌跡ときらめきは 2.4 秒、吹き出し内の点は 1.2 秒です。ノードやスライダーは時間差で動かし、リストではデータの一部を繰り返して端をつなぎます。", "The main loop lasts 4.8 seconds. Paths and sparks take 2.4 seconds and chat dots take 1.2 seconds. Stagger the nodes and sliders. Repeat a few rows to make the list loop smoothly."],
+  "可访问性": ["アクセシビリティ", "Accessibility"],
+  "SVG 是装饰图。把标题、说明、真实状态放在可读的 HTML 中。离开视口时暂停，系统选择减少动态效果时显示静态图。常驻循环请提供可聚焦的暂停按钮。": ["SVG は装飾です。見出し、説明、実際の状態は読み上げ可能な HTML に記述します。画面外では一時停止し、動きを減らす設定では静止画を表示します。ループ再生にはキーボードで選べる一時停止ボタンを用意します。", "Use SVG for decoration. Put titles, descriptions and live status in readable HTML. Pause offscreen motion, respect reduced motion and provide a keyboard-accessible pause button for loops."],
+  "数据边界": ["データの扱い", "Demo data"],
+  "终端不会执行命令，示例分数、文件和时间也不会读写项目。实际上传进度、失败提示和审阅结论应来自业务状态。": ["デモのターミナルはコマンドを実行しません。点数、ファイル、時刻もサンプルで、プロジェクトにアクセスしません。実際の進捗、エラー、レビュー結果はアプリの状態から取得してください。", "The terminal never runs commands. Sample scores, files and dates stay separate from project data. Use actual application state for upload progress, errors and review decisions."],
+  "按页面挑组件即可。下面列出各模块直接需要的外部包，React、React DOM、TypeScript 和本地相对导入按宿主项目提供。": ["必要なコンポーネントだけを選びます。各モジュールが直接使う外部パッケージは次のとおりです。React、React DOM、TypeScript と相対パスのローカルファイルはアプリ側で用意してください。", "Pick the components you need. The table lists direct dependencies for each module. Your project supplies React, React DOM, TypeScript and local imports."],
+  "页面": ["画面", "Feature"],
+  "模板与入口": ["テンプレートと入口", "Templates and entry points"],
+  "外部包": ["外部パッケージ", "Dependencies"],
+  "主题与玻璃外壳": ["テーマとガラス UI", "Themes and glass panels"],
+  "无": ["なし", "None"],
+  "顶栏与语言": ["トップバーと言語", "Top bar and language"],
+  "，以及下面两行的依赖": ["と下の 2 行の依存パッケージ", ", plus the packages in the next two rows"],
+  "少量选项": ["少数の選択肢", "Small option sets"],
+  "紧凑选择菜单": ["コンパクトな選択メニュー", "Compact picker"],
+  "功能卡与动态插图": ["機能カードとアニメーション", "Cards and motion"],
+  "图片对比与轮播": ["画像比較とカルーセル", "Image comparison and slides"],
+  "自定义三维场景": ["独自の 3D シーン", "Custom 3D scenes"],
+  "，开发时配套": ["、開発時は", ", plus the following for development"],
+  "GLB 与骨骼动画": ["GLB とボーンアニメーション", "GLB and skeletal animation"],
+  "多版本试听": ["複数バージョンの試聴", "Audio takes"],
+  "浏览器 Web Audio 和 Canvas": ["ブラウザーの Web Audio と Canvas", "Browser Web Audio and Canvas APIs"],
+  "富文档阅读": ["文書ビューア", "Rich documents"],
+  "快捷检索": ["クイック検索", "Quick search"],
+  "页面怎么拼": ["画面の組み立て方", "Putting it together"],
+  "01　悬浮顶栏、选择器与键盘检索": ["01　フローティングバー、選択メニューとキーボード検索", "01　Floating navigation, pickers and keyboard search"],
+  "顶栏与侧栏留约 12 px 边距，给": ["トップバーとサイドバーの周囲に約 12 px の余白を取り、", "Leave about 12 px around the top and side bars. Set the layout and corner radii for"],
+  "配置布局与圆角。小范围筛选优先用": ["の配置と角丸を設定します。選択肢が少ない場合は", "and use"],
+  "，保留值为": ["を使い、値が", "for short filters. Keep the “All” option with value"],
+  "的「全部」项，验证方向键、Home 和 End。窄栏使用": ["の「すべて」を残します。矢印キー、Home、End の動作も確認します。狭い場所では", "and test the arrow keys, Home and End. For narrow bars, use"],
+  "，检查弹层的遮挡、选中标记和 Esc 关闭后的焦点。": ["を使い、メニューが隠れないか、選択の印が見えるか、Esc で閉じた後にフォーカスが戻るかを確認します。", ". Check that the menu stays visible, marks the selection and returns focus when you press Esc."],
+  "百级列表可用": ["100 件規模のリストには", "For hundreds of items, use"],
+  "，默认按十项分组。": ["を使えます。既定では 10 件ずつに分けます。", ". It groups them in tens by default. "],
+  "使用受控的": ["は、親側で制御する", "uses controlled"],
+  "，每个": ["を使います。", ". Each"],
+  "条目包含": ["の各項目には", "entry includes"],
+  "，由各项的": ["を含め、項目ごとの", ". For navigation, define"],
+  "负责跳转。只挂载一处全局 Ctrl / ⌘ + K 监听器。": ["で移動します。Ctrl / ⌘ + K のグローバルリスナーは 1 か所だけに設定します。", "for each item. Register just one global Ctrl / ⌘ + K listener."],
+  "02　图片画廊与单屏对比": ["02　画像ギャラリーと 1 画面での比較", "02　Gallery and side-by-side comparison"],
+  "放缩略图，": ["にサムネイルを置き、", "shows thumbnails, "],
+  "浏览参考图，": ["で参考画像を閲覧します。", "browses reference images and "],
+  "接受宿主上传逻辑。详情页用": ["にはアプリ側のアップロード処理を渡します。詳細ページでは", "uses your app’s upload handler. For the detail view, use"],
+  "，把相机或分组按钮放入": ["を使い、カメラやグループのボタンは", ". Put camera and group controls in"],
+  "，用": ["に配置します。", ". Set"],
+  "扣除真实顶栏高度，默认 164 px。图片保持": ["で実際の上部バーの高さを差し引きます。既定値は 164 px です。画像は", "to the actual top bar height. It defaults to 164 px. Keep images at"],
+  "，在矮屏、长标题与浏览器放大时允许页面正常滚动。": ["に保ち、画面の高さが足りないときや長い見出し、ブラウザー拡大時にはページをスクロールできるようにします。", " and allow page scrolling on short screens, with long titles or at high browser zoom."],
+  "03　3D 展台如何选引擎": ["03　3D エンジンの選び方", "03　Choosing a 3D engine"],
+  "已有 Three.js 场景时，在": ["既存の Three.js シーンでは、", "For an existing Three.js scene, use"],
+  "把网格放进": ["内でメッシュを", "to add meshes to"],
+  "，修改后调用": ["に追加し、変更後に", ". After changes, call"],
+  "，卸载时释放自建资源。换主题只更新背景、雾色与切割垫。": ["を呼び出します。アンマウント時には自前のリソースを解放します。テーマ変更時は背景、霧の色、カッティングマットだけを更新します。", ". Dispose of your own resources on unmount. Switching themes updates only the background, fog color and cutting mat."],
+  "需要直接看 GLB 动作时，给 Babylon.js 组件传": ["Babylon.js で GLB の動作を確認する際に渡すプロパティは", "To preview GLB animations in Babylon.js, pass"],
+  "。模板会按包围盒对焦，切动作前还原骨骼初始姿态，支持单次、循环和 0.25× 到 2× 倍速。单次播放结束显示末帧。Inspector 按需加载，生产界面可设": ["。モデルの境界ボックスに合わせてカメラを調整し、動作を切り替える前にボーンを初期姿勢に戻します。1 回再生、ループ、0.25〜2 倍速に対応し、1 回再生では最終フレームを表示したまま停止します。Inspector は必要なときに読み込みます。本番では次の設定で無効化できます。", ". The template frames the model using its bounding box and restores the starting pose before each change. Play once or loop at 0.25× to 2× speed. A single play holds the last frame. Inspector loads on demand. For production, set"],
+  "三个 Babylon 包请使用相同版本。若安装的": ["Babylon の 3 パッケージは同じバージョンに揃えます。インストールした", "Use the same version for all three Babylon packages. If"],
+  "已含": ["に", "already includes"],
+  "，但严格类型检查仍报 TS7016，在项目包含的": ["があるのに厳密な型チェックで TS7016 が出る場合は、プロジェクトに含まれる", " but strict type checking still reports TS7016, open your project’s"],
+  "中加入下行即可。": ["に次の 1 行を追加します。", "file and add the line below."],
+  "04　音频、波形与快速切换": ["04　音声、波形と素早い切り替え", "04　Audio, waveforms and quick switching"],
+  "只挂一个": ["ページにひとつだけ配置する音声要素は", "Mount just one"],
+  "，其中": ["。この例では", " with"],
+  "。从用户操作调用": ["とします。ユーザー操作で", ". On user input, call"],
+  "，切分类、翻页或遇到空资源时调用": ["を呼び、カテゴリの変更、ページ移動、音源が空の場合は次を呼び出します。", ". When changing categories or pages, or if the source is empty, call"],
+  "按时间排列批次。": ["でバッチを時系列に並べます。", "sorts batches by date."],
+  "将": ["必要な引数は", "Pass"],
+  "传给": ["です。渡し先は", "to"],
+  "，在": ["です。", ". Use"],
+  "中更新音频时间。波形按原生采样率解码，提取 384 桶峰值。默认缓存使用完整 URL，私有签名地址应先改为非敏感资源键或关闭本地持久化。": ["で再生位置を更新します。波形は元のサンプルレートでデコードし、384 区間のピーク値を取得します。既定のキャッシュキーは URL 全体です。非公開の署名付き URL には機密情報を含まないキーを使うか、ローカル保存を無効にします。", "to update playback time. Decode the waveform at the original sample rate and extract peaks in 384 bins. The default cache key is the full URL. For private signed URLs, use a nonsensitive asset key or disable persistent storage."],
+  "05　Markdown、流程图与人工审阅": ["05　Markdown、フロー図と人によるレビュー", "05　Markdown, diagrams and human review"],
+  "和可选的": ["。必要に応じて追加できるのは", "and optionally"],
+  "。Shiki 高亮代码，Mermaid 绘制流程图。需要独立目录时，用": ["。Shiki でコードを色分けし、Mermaid でフロー図を描画します。目次を分ける場合は", ". Shiki highlights code and Mermaid renders diagrams. For a separate table of contents, use"],
+  "提取二、三级标题，在页面侧栏渲染链接。": ["でレベル 2 と 3 の見出しを抽出し、サイドバーにリンクを表示します。", "to extract level 2 and 3 headings and link to them from the sidebar."],
+  "审阅页按主体聚合，每个主体一张单，子项折叠抽查。把选择、修改意见、内容指纹和更新时间一起保存。内容变化后保留旧意见并提示复核。主页演示了排序、列表重排、滚动数字和完成彩带。接入业务数据时，由宿主提供保存接口、内容指纹比对与真实统计值。": ["レビューは対象ごとに 1 枚にまとめ、子項目は必要に応じて展開します。選択、修正意見、コンテンツのフィンガープリント、更新日時をまとめて保存します。内容が変わったら以前の意見を残し、再確認を促します。デモでは並べ替え、リストの移動、数値の変化、完了時の紙吹雪を試せます。実際の保存処理、フィンガープリントの照合、統計値はアプリ側で用意します。", "Use one review form per item and collapse its parts for spot checks. Save the decision, comments, content fingerprint and timestamp together. When the content changes, keep earlier comments and flag the item for review. This demo shows sorting, reordering, rolling counters and confetti. Your app supplies the save API, fingerprint checks and real statistics."],
+  "交付前检查": ["納品前の確認", "Before shipping"],
+  "切换七套主题和黑粉的两种粉色并刷新，核对文字、焦点、弹层、波形和 3D 背景。确认原有数据与用户选择仍在。": ["7 種類のテーマと 2 色のピンクを切り替え、再読み込み後に文字、フォーカス、メニュー、波形、3D 背景を確認します。既存データとユーザーの選択が残っているかも確認してください。", "Try all seven themes and both pink shades, then reload. Check text, focus rings, popovers, waveforms and 3D backgrounds. Make sure existing data and preferences are intact."],
+  "用键盘完成主题切换、筛选和关闭弹层。小屏不横向溢出，系统减少动态效果时仍能读懂功能。": ["テーマ変更、絞り込み、メニューの終了までキーボードで操作します。小さな画面でも横にはみ出さず、動きを減らす設定でも機能が伝わることを確認します。", "Switch themes, filter items and close menus with the keyboard. Check narrow screens for overflow and make sure the UI still makes sense with reduced motion."],
+  "反复切歌、切换骨骼动作，检查残留声音和姿态。只对已接入的模块做对应验证。": ["音源やボーンアニメーションを繰り返し切り替え、前の音や姿勢が残らないか確認します。対象は導入済みの機能だけです。", "Switch tracks and skeletal animations repeatedly. Listen for overlapping audio and check that poses reset. Test only the modules you use."],
+  "执行宿主的类型检查、测试和构建。离线导出的播放器保持轻量，编辑器与检查器按需引入。": ["アプリの型チェック、テスト、ビルドを実行します。オフライン用プレーヤーは軽量に保ち、エディターや検査ツールは必要なときに読み込みます。", "Run your project’s type checks, tests and build. Keep offline players lightweight and load editors and inspectors on demand."],
+  "延伸阅读": ["関連資料", "Further reading"],
+  "组件选型与兼容性": ["コンポーネントの選び方と互換性", "Component compatibility"],
+  "3D、图像与音频": ["3D、画像と音声", "3D, images and audio"],
+  "审阅与数据工作台": ["レビューとデータ管理", "Review and data tools"],
+  "15 个模板、3 份专题指南、5 个演示资源": ["テンプレート 15 点、ガイド 3 点、デモ用素材 5 点", "15 templates, 3 guides and 5 demo assets"],
+  "，以及": ["に加え、", ", plus"],
+  "。共 26 个文件。主页独立运行，不依赖项目数据、账户或远程服务。": ["があり、合計 26 ファイルです。このページは単独で動作し、プロジェクトのデータ、アカウント、外部サービスを必要としません。", ". This page runs independently without project data, an account or remote services."],
+  "功能卡片的节奏参考": ["機能カードの動きは", "The timing of the feature cards takes inspiration from"],
+  "。本包使用独立绘制的 SVG、Canvas 图形、CSS 动画和通用示例，封面与动图来自本地演示。壁炉微焰与琉璃风铃由 OpenAI Sound 生成，经过电平调整和淡入淡出处理，内嵌于演示页。代码和文档采用": ["を参考にしました。独自に描いた SVG、Canvas の図形、CSS アニメーションと汎用サンプルを使用しています。表紙と動画はローカルデモから作成しました。「暖炉の炎」と「ガラスの風鈴」は OpenAI Sound で生成し、音量とフェードイン・アウトを調整してページに埋め込みました。コードと文書には", ". This package uses original SVG artwork, Canvas graphics, CSS animations and sample content. The cover and motion previews come from the local demo. OpenAI Sound generated Hearth and Glass Chimes. Both clips are embedded here with adjusted levels and fades. The code and docs use the"],
+  "MIT 许可": ["MIT ライセンス", "MIT License"],
+  "，接入的第三方库遵循各自的许可证。": ["を適用します。外部ライブラリはそれぞれのライセンスに従います。", ". Third-party libraries retain their own licenses."],
+  "审阅备注": ["レビューメモ", "Review notes"],
+  "备注": ["メモ", "Note"],
+  "修改意见": ["修正の提案", "Feedback"],
+  "在本次演示中保留意见": ["今回のデモにメモを残す", "Keep your feedback for this demo session"],
+  "取消": ["キャンセル", "Cancel"],
+  "保存备注": ["メモを保存", "Save note"],
+  "快速检索": ["クイック検索", "Quick search"],
+  "搜索展台或主题": ["デモやテーマを検索", "Search demos and themes"],
+  "搜索展台或主题…": ["デモやテーマを検索…", "Search demos and themes…"],
+  "↑ ↓ 选择　 Enter 确认　 Esc 关闭": ["↑ ↓ 選択　 Enter 決定　 Esc 閉じる", "↑ ↓ Move　Enter Select　Esc Close"],
+  "搜索结果": ["検索結果", "Search results"],
+  "继续动效": ["動きを再開", "Resume motion"],
+  "继续动效，音频保持静音": ["動きを再開し、音声はミュートのままにする", "Resume motion and keep audio muted"],
+  "最后一天相对第一天的变化": ["初日から最終日までの変化", "Change from the first day to the last"],
+  "星环之心": ["星の軌道", "Orbit Heart"],
+  "琉璃风铃": ["ガラスの風鈴", "Glass Chimes"],
+  "光谱海报": ["スペクトルポスター", "Spectrum"],
+  "已备注": ["記入済み", "Noted"],
+  "已确认": ["確認済み", "Approved"],
+  "确认": ["確認", "Approve"],
+  "所有作品已审阅": ["すべての作品を確認しました", "All items reviewed"],
+  "作品": ["作品", "Item"],
+  "意见": ["コメント", "Notes"],
+  "全部确认 · 备注保留至刷新": ["すべて確認済み · 再読み込みまでメモを保持", "All approved · Notes last until reload"],
+  "演示进度 · 可手动确认或备注": ["デモの進捗 · 手動での確認やメモも可能", "Try approving an item or adding a note"],
+  "· 备注": ["· メモ", "· Note"],
+  "备注已留在本次演示中": ["今回のデモにメモを保存しました", "Note saved for this demo"],
+  "已清除备注": ["メモを消去しました", "Note removed"],
+  "三件作品已全部确认": ["3 作品すべて確認しました", "All three approved"],
+  "已恢复为待审": ["未確認に戻しました", "Returned to review"],
+  "已重置确认状态，备注保留": ["確認状態をリセットし、メモを残しました", "Approvals reset. Notes kept."],
+  "复制原文": ["原文をコピー", "Copy source"],
+  "已复制到剪贴板": ["クリップボードにコピーしました", "Copied"],
+  "已选中内容，按 Ctrl / ⌘ + C 复制": ["選択済みです。Ctrl / ⌘ + C でコピーしてください", "Text selected. Press Ctrl / ⌘ + C to copy."],
+  "体验": ["体験", "Try"],
+  "3D 星环之心 爱心 旋转 线框 倍速 律动": ["3D 星の軌道 ハート 回転 ワイヤーフレーム 速度 鼓動", "3D Orbit Heart pendant spin wireframe speed pulse"],
+  "声音 音频 火焰 壁炉微焰 琉璃风铃 audio": ["サウンド 音声 炎 暖炉の炎 風鈴 ガラスの風鈴 audio", "sound audio fire hearth glass chimes waveform"],
+  "统计 滚动 计数 趋势": ["集計 スクロール カウント 推移", "statistics scroll counter chart trends"],
+  "图片 扇形 海报 灯箱 对比": ["画像 扇形 ポスター 拡大 比較", "images fan posters zoom compare"],
+  "表格 排序 通知 彩带": ["表 並べ替え 通知 紙吹雪", "table sort notifications confetti"],
+  "Markdown 流程图 复制": ["Markdown フロー図 コピー", "Markdown diagram copy"],
+  "九张功能卡": ["機能カード 9 種", "nine feature cards"],
+  "安装 技能 依赖": ["インストール スキル 依存関係", "install skill dependencies"],
+  "Y2K 黑粉 ·": ["Y2K 黒×ピンク ·", "Y2K Pink ·"],
+  "配色 主题": ["配色 テーマ", "palette theme"],
+  "当前主题 ·": ["現在のテーマ ·", "Theme ·"],
+  "配色": ["配色", "Theme"],
+  "跳转 ↵": ["移動 ↵", "Go ↵"],
+  "没有匹配项": ["一致する項目はありません", "No results"],
+  "试听需要支持 Web Audio 的浏览器。": ["試聴には Web Audio 対応のブラウザーが必要です。", "Audio playback requires Web Audio support."],
+  "播放中": ["再生中", "Playing"],
+  "已暂停": ["一時停止中", "Paused"],
+  "未播放": ["停止中", "Stopped"],
+  "播放采样率": ["再生サンプルレート", "Playback sample rate"],
+  "播放受限，请再次点击播放。": ["再生が制限されています。もう一度再生を押してください。", "Playback blocked. Press Play again."],
+  "暂停声音": ["音声を一時停止", "Pause audio"],
+  "无法播放，请使用支持 Web Audio 的浏览器。": ["再生できません。Web Audio 対応のブラウザーをお使いください。", "Playback failed. Use a browser with Web Audio support."],
+  "无法解码此音效，请选择其他音源。": ["この音声をデコードできません。別の音源を選んでください。", "Couldn’t decode this clip. Choose another file."],
+  "正在解析波形…": ["波形を解析中…", "Reading waveform…"],
+  "保留原音源。请选择 3 分钟、10 MB 内的可播放音频。": ["元の音源を保持します。再生可能な 3 分以内、10 MB 以下の音声を選択してください。", "Original audio kept. Choose a playable file up to 3 minutes and 10 MB."],
+  "放大": ["拡大", "Enlarge"],
+  "查看": ["表示", "View"],
+  "海报": ["ポスター", "poster"],
+  "扇形画廊": ["扇形表示", "Fan view"],
+  "。": ["。", ". "],
+  "、": ["、", ", "],
+  "动效手册": ["モーションガイド", "Motion guide"],
+  "24 秒导览": ["24 秒ツアー", "24s tour"],
+  "语言": ["言語", "Language"],
+  "跟随系统": ["システムに合わせる", "System default"],
+  "暂停导览": ["ツアーを一時停止", "Pause tour"],
+  "继续导览": ["ツアーを再開", "Resume tour"],
+  "下一站": ["次へ", "Next stop"],
+  "退出导览": ["ツアーを終了", "End tour"],
+  "第 {0} 天": ["{0} 日目", "Day {0}"],
+  "近 {0} 天合计 · 首尾变化": ["直近 {0} 日の合計と初日比", "Last {0} days · Total and change"],
+  "模型动画倍速 {0} 倍，点击切换": ["再生速度 {0} 倍。押して変更", "Speed {0}×. Select to change"],
+  "备注 · {0}": ["メモ · {0}", "Note · {0}"],
+  "确认 · {0}": ["承認 · {0}", "Approve · {0}"],
+  "放大海报 {0}": ["ポスターを拡大 · {0}", "Enlarge poster · {0}"],
+  "查看海报 {0}": ["ポスターを表示 · {0}", "View poster · {0}"],
+  "技能包包含": ["スキルパッケージには", "This package includes"]
+}
+let studioLang
+function tr(key,arg){
+  const pair=messages[key]
+  const label=studioLang==='zh'||!pair ? key : pair[studioLang==='ja'?0:1]
+  return arg==null ? label : label.replace('{0}',()=>arg)
+}
+
+;(()=>{
+  const menu=document.querySelector('.locale'), button=menu.querySelector('summary')
+  const choices=[...menu.querySelectorAll('button')]
+  const pref='studio.locale', url=new URL(location.href)
+  let choice=url.searchParams.get('lang')
+  if(!choice) try{choice=localStorage.getItem(pref)}catch{}
+  if(!choices.some(b=>b.value===choice))choice='auto'
+
+  // Capture the original static copy once. Never translate user notes or filenames.
+  const labels=[]
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+  while(walker.nextNode()){
+    const node=walker.currentNode
+    if(!node.parentElement || node.parentElement.closest('script,style,textarea'))continue
+    const lines=node.data.split('\n')
+    if(lines.some(s=>Object.hasOwn(messages,s.trim())))labels.push(()=>{
+      if(node.isConnected)node.data=lines.map(s=>s.replace(s.trim(),()=>tr(s.trim()))).join('\n')
+    })
+  }
+  for(const attr of ['title','aria-label','placeholder']){
+    document.querySelectorAll('['+attr+']').forEach(el=>{
+      const key=el.getAttribute(attr)
+      if(Object.hasOwn(messages,key))labels.push(()=>el.setAttribute(attr,tr(key)))
+    })
+  }
+  function applyLanguage(){
+    const lang=choice==='auto'?navigator.language.split('-')[0]:choice
+    studioLang=['zh','ja'].includes(lang)?lang:'en'
+    document.documentElement.lang=studioLang==='zh'?'zh-CN':studioLang
+    document.title='Liquid Glass Studio UI · v2 '+tr('动效手册')
+    labels.forEach(update=>update())
+    button.querySelector('span').textContent={zh:'中',ja:'日',en:'EN'}[studioLang]
+    choices.forEach(b=>b.setAttribute('aria-pressed',b.value===choice))
+    window.dispatchEvent(new Event('studio:locale'))
+  }
+  choices.forEach(b=>b.onclick=()=>{
+    choice=b.value
+    try{localStorage.setItem(pref,choice)}catch{}
+    const next=new URL(location.href)
+    next.searchParams.set('lang',choice)
+    try{history.replaceState(null,'',next)}catch{}
+    applyLanguage()
+    menu.open=false
+    button.focus({preventScroll:true})
+  })
+  menu.onkeydown=e=>{
+    if(e.key==='Escape'){menu.open=false;button.focus();return}
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    menu.open=true
+    const i=choices.indexOf(e.target)
+    const step=e.key==='ArrowDown'?1:-1
+    choices[i<0?choices.findIndex(b=>b.value===choice):(i+step+choices.length)%choices.length].focus()
+  }
+  for(const ev of ['pointerdown','focusin'])document.addEventListener(ev,e=>{
+    if(menu.open&&!menu.contains(e.target))menu.open=false
+  })
+  window.addEventListener('languagechange',()=>{if(choice==='auto')applyLanguage()})
+  if(location.protocol!=='file:')document.querySelectorAll('a[href^="../"]').forEach(link=>{
+    const path=link.getAttribute('href').slice(3)
+    link.href='https://github.com/Xinqwq/liquid-glass-studio-ui/'+(path.endsWith('/')?'tree':'blob')+'/main/'+path
+  })
+  applyLanguage()
+})()
+</script>
 <script>
 const names={"apple":"Porcelain · #0071E3","celadon":"Celadon · #0F766E","ming":"Washi & Seal · #B9382C","sage":"Matcha Sage · #2F6F4E","linear":"Carbon Violet · #9580FF","obsidian":"Obsidian Gold · #E4BE78","rose":"Y2K Pink · #FFBFF8","rose-pop":"Y2K Pink · #F54299"};
 const confettiColors={"apple":["#0071e3","#34c759","#ff9f0a","#5856d6"],"celadon":["#0f766e","#14b8a6","#d97706","#2dd4bf"],"ming":["#b9382c","#c68e3f","#2e7d5b","#e3b261"],"sage":["#2f6f4e","#529b73","#c66b3d","#86c59c"],"linear":["#9580ff","#6ee7b7","#f59e0b","#c4b5fd"],"obsidian":["#e4be78","#f5dfb6","#67ce99","#e05d52"],"rose":["#ffbff8","#ffdafb","#ffffff","#c9cdda"],"rose-pop":["#f54299","#f76ab1","#ffffff","#c9cdda"]};
@@ -915,14 +1431,18 @@ if ('IntersectionObserver' in window) {
   observer.observe(document.querySelector('.papillon'));
 }
 let paused=false;
+window.addEventListener('studio:locale',updatePause);
 play.onclick=()=>{
   paused=!paused;
   document.documentElement.toggleAttribute('data-stopped',paused);
-  play.setAttribute('aria-label',paused?'继续动效':'暂停动效');
-  play.title=paused?'继续动效，音频保持静音':'暂停动效和试听';
+  updatePause()
   window.dispatchEvent(new CustomEvent('studio:pause',{detail:paused}));
+};
+function updatePause(){
+  play.setAttribute('aria-label',paused?tr('继续动效'):tr('暂停动效'));
+  play.title=paused?tr('继续动效，音频保持静音'):tr('暂停动效和试听');
   scenes.forEach(s=>s.dataset.paused=String(paused));
-  play.querySelector('span').textContent=paused?'继续动效':'暂停动效';
+  play.querySelector('span').textContent=paused?tr('继续动效'):tr('暂停动效');
   play.querySelector('path').setAttribute('d',paused?'M3 2l11 6L3 14z':'M3 2h3v12H3zm7 0h3v12h-3z');
 };
 </script>
@@ -1030,7 +1550,7 @@ play.onclick=()=>{
   const day=$('#sample-day')
   function showDay() {
     const [x,y,n]=points[+day.value-1]
-    const label='第 '+day.value+' 天 · '+format.format(n)
+    const label=tr('第 {0} 天',day.value)+' · '+format.format(n)
     day.setAttribute('aria-valuetext',label)
     $('#day-info').textContent=label
     const marker=$('#marker')
@@ -1045,8 +1565,8 @@ play.onclick=()=>{
     const change=Math.round((series.at(-1)/series[0]-1)*100)
     roll($('#visits'), total, replay)
     $('#delta').textContent=(change>=0?'↗ +':'↘ ')+change+'%'
-    $('#delta').title='最后一天相对第一天的变化'
-    $('#period-label').textContent='近 '+days+' 天合计 · 首尾变化'
+    $('#delta').title=tr('最后一天相对第一天的变化')
+    $('#period-label').textContent=tr('近 {0} 天合计 · 首尾变化',days)
     const min=Math.min(...series), range=Math.max(...series)-min
     points=series.map((n,i)=>[480*i/(days-1),124-109*(n-min)/range,n])
     let d='M0 '+points[0][1]
@@ -1110,7 +1630,7 @@ play.onclick=()=>{
   autoplay($('#art'),3400,()=>$('#art').dispatchEvent(new Event('studio:advance')))
 
   const queue=$('#review-queue'), filter=$('#filter-todo')
-  const items=['星环之心','琉璃风铃','光谱海报'].map((name,i)=>({name, icon:$('#'+['model','sound','art'][i]+' h3 svg').outerHTML,done:false,note:'',id:i}))
+  const items=['星环之心','琉璃风铃','光谱海报'].map((name,i)=>({get name(){return tr(name)}, icon:$('#'+['model','sound','art'][i]+' h3 svg').outerHTML,done:false,note:'',id:i}))
   let table=false, hideDone=false, ascending=true
   const note=$('#note-dialog')
   function celebrate(){
@@ -1135,16 +1655,16 @@ play.onclick=()=>{
   function renderQueue() {
     const before=new Map([...queue.querySelectorAll('[data-item]')].map(el=>[el.dataset.item,el.getBoundingClientRect()]))
     let list=items.filter(item=>!hideDone||!item.done)
-    if(table) list.sort((a,b)=>(ascending?1:-1)*a.name.localeCompare(b.name,'zh'))
+    if(table) list.sort((a,b)=>(ascending?1:-1)*a.name.localeCompare(b.name,studioLang))
     else list.sort((a,b)=>Number(a.done)-Number(b.done))
     const rows=list.map(it=>{
       const name='<span class="review-name">'+it.icon+it.name+'</span>'
-      const btn='<button class="pill" type="button" data-note aria-label="'+it.name+'意见">'+(it.note?'已备注':'备注')+'</button>'
-      const done='<button class="pill" type="button" data-done aria-pressed="'+it.done+'" aria-label="确认'+it.name+'">'+(it.done?'已确认':'确认')+'</button>'
+      const btn='<button class="pill" type="button" data-note aria-label="'+tr('备注 · {0}',it.name)+'">'+(it.note?tr('已备注'):tr('备注'))+'</button>'
+      const done='<button class="pill" type="button" data-done aria-pressed="'+it.done+'" aria-label="'+tr('确认 · {0}',it.name)+'">'+(it.done?tr('已确认'):tr('确认'))+'</button>'
       return table?'<tr data-item="'+it.id+'"><td>'+name+'</td><td>'+btn+'</td><td>'+done+'</td></tr>':'<div class="review-item" data-item="'+it.id+'" data-reviewed="'+it.done+'">'+name+btn+done+'</div>'
     }).join('')
-    queue.innerHTML=!rows?'<div class="review-empty">所有作品已审阅</div>':table?
-      '<table class="review-table"><thead><tr><th aria-sort="'+(ascending?'ascending':'descending')+'"><button type="button" data-sort>作品 '+(ascending?'↑':'↓')+'</button></th><th>意见</th><th>审阅</th></tr></thead><tbody>'+rows+'</tbody></table>':rows
+    queue.innerHTML=!rows?'<div class="review-empty">'+tr('所有作品已审阅')+'</div>':table?
+      '<table class="review-table"><thead><tr><th aria-sort="'+(ascending?'ascending':'descending')+'"><button type="button" data-sort>'+tr('作品')+' '+(ascending?'↑':'↓')+'</button></th><th>'+tr('意见')+'</th><th>'+tr('审阅')+'</th></tr></thead><tbody>'+rows+'</tbody></table>':rows
     queue.querySelectorAll('[data-item]').forEach(el=>{
       const prev=before.get(el.dataset.item)
       const box=el.getBoundingClientRect()
@@ -1154,7 +1674,7 @@ play.onclick=()=>{
     $('#accepted').textContent=n
     roll($('#percent'),Math.round(n/3*100))
     $('#review progress').value=n
-    $('#review-caption').textContent=n===3?'全部确认 · 备注保留至刷新':'演示进度 · 可手动确认或备注'
+    $('#review-caption').textContent=n===3?tr('全部确认 · 备注保留至刷新'):tr('演示进度 · 可手动确认或备注')
   }
   queue.onclick=e=>{
     const b=e.target.closest('button')
@@ -1162,15 +1682,15 @@ play.onclick=()=>{
     if(b.hasAttribute('data-sort')){ascending=!ascending;renderQueue();queue.querySelector('[data-sort]').focus();return}
     const item=items[b.closest('[data-item]').dataset.item]
     if(b.hasAttribute('data-note')){
-      note.querySelector('strong').textContent=item.name+' · 备注'
+      note.querySelector('strong').textContent=item.name+' '+tr('· 备注')
       const input=note.querySelector('textarea')
       input.value=item.note
       note.showModal()
       note.onclose=()=>{
         if(note.returnValue!=='save')return
         item.note=input.value.trim()
-        b.textContent=item.note?'已备注':'备注'
-        tell(item.note?'备注已留在本次演示中':'已清除备注')
+        b.textContent=item.note?tr('已备注'):tr('备注')
+        tell(item.note?tr('备注已留在本次演示中'):tr('已清除备注'))
       }
       note.returnValue=''
       return
@@ -1179,7 +1699,7 @@ play.onclick=()=>{
     renderQueue()
     const complete=items.every(it=>it.done)
     if(complete)celebrate()
-    tell(complete?'三件作品已全部确认':item.name+(item.done?'已确认':'已恢复为待审'))
+    tell(complete?tr('三件作品已全部确认'):item.name+' · '+(item.done?tr('已确认'):tr('已恢复为待审')))
     const focus=queue.querySelector('[data-item="'+item.id+'"] [data-done]')||queue.querySelector('[data-done]')||filter
     focus.focus({preventScroll:true})
   }
@@ -1188,7 +1708,7 @@ play.onclick=()=>{
   $('#review-reset').onclick=()=>{
     items.forEach(it=>{it.done=false})
     hideDone=false;filter.setAttribute('aria-pressed',false)
-    renderQueue();tell('已重置确认状态，备注保留')
+    renderQueue();tell(tr('已重置确认状态，备注保留'))
   }
   renderQueue()
   autoplay($('#review'),2400,()=>{
@@ -1202,24 +1722,34 @@ play.onclick=()=>{
   const raw=$('#raw-doc'), reading=$('#reading'), snippet=$('#code-fragment')
   function syncDoc(){
     snippet.querySelector('i').textContent="'"+document.documentElement.dataset.theme+"'"
-    raw.textContent='## '+reading.querySelector('h4').textContent+'\n\n'+reading.querySelector('p').textContent+'\n\n```js\n'+snippet.textContent+'\n```\n\n```mermaid\nflowchart LR\n  themeId --> 玻璃面板\n  themeId --> 三维舞台\n  themeId --> 波形进度\n```'
+    raw.textContent='## '+reading.querySelector('h4').textContent+'\n\n'+reading.querySelector('p').textContent+'\n\n```js\n'+snippet.textContent+'\n```\n\n```mermaid\nflowchart LR\n  '+['玻璃面板','三维舞台','波形进度'].map(k=>'themeId --> '+tr(k)).join('\n  ')+'\n```'
   }
   syncDoc()
   window.addEventListener('studio:theme',syncDoc)
   switcher('#read-mode',i=>{
     raw.hidden=!i;reading.hidden=!!i
-    $('#copy-snippet').textContent=i?'复制原文':'复制代码'
+    $('#copy-snippet').textContent=i?tr('复制原文'):tr('复制代码')
     animate(i?raw:reading,[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],270)
   })
   $('#copy-snippet').onclick=async()=>{
-    try{await navigator.clipboard.writeText(raw.hidden?snippet.textContent:raw.textContent);tell('已复制到剪贴板')}
+    try{await navigator.clipboard.writeText(raw.hidden?snippet.textContent:raw.textContent);tell(tr('已复制到剪贴板'))}
     catch{
       const range=document.createRange()
       range.selectNodeContents(raw.hidden?$('#code-fragment'):raw)
       getSelection().removeAllRanges();getSelection().addRange(range)
-      tell('已选中内容，按 Ctrl / ⌘ + C 复制')
+      tell(tr('已选中内容，按 Ctrl / ⌘ + C 复制'))
     }
   }
+  window.addEventListener('studio:locale',()=>{
+    $('#toast').textContent=''
+    showDay()
+    $('#period-label').textContent=tr('近 {0} 天合计 · 首尾变化',days)
+    toggle.firstElementChild.textContent=options.children[metric].textContent
+    $('#copy-snippet').textContent=raw.hidden?tr('复制代码'):tr('复制原文')
+    syncDoc()
+    graph.querySelector('svg').replaceWith($('#open-graph svg').cloneNode(true))
+    renderQueue()
+  })
   const graph=$('#graph-dialog')
   graph.append($('#open-graph svg').cloneNode(true))
   $('#open-graph').onclick=$('#expand-graph').onclick=()=>graph.showModal()
@@ -1227,10 +1757,11 @@ play.onclick=()=>{
   new IntersectionObserver(([e])=>reading.classList.toggle('bx-away',!e.isIntersecting)).observe(reading)
 
   const jump=$('#jump'), query=$('#query'), results=$('#results')
-  const destinations=[
-    ['workbench','交互工作台','体验'],['model','模型展台','3D 星环之心 爱心 旋转 线框 倍速 律动'],['sound','波形试听','声音 音频 火焰 壁炉微焰 琉璃风铃 audio'],
-    ['numbers','数字动画','统计 滚动 计数 趋势'],['art','图像画廊','图片 扇形 海报 灯箱 对比'],['review','审阅反馈','表格 排序 通知 彩带'],
-    ['reader','富文档','Markdown 流程图 复制'],['motion','微动效图鉴','九张功能卡'],['guide','使用手册','安装 技能 依赖']
+  function destinations(){
+  const entries=[
+    ['workbench',tr('交互工作台'),tr('体验')],['model',tr('模型展台'),tr('3D 星环之心 爱心 旋转 线框 倍速 律动')],['sound',tr('波形试听'),tr('声音 音频 火焰 壁炉微焰 琉璃风铃 audio')],
+    ['numbers',tr('数字动画'),tr('统计 滚动 计数 趋势')],['art',tr('图像画廊'),tr('图片 扇形 海报 灯箱 对比')],['review',tr('审阅反馈'),tr('表格 排序 通知 彩带')],
+    ['reader',tr('富文档'),tr('Markdown 流程图 复制')],['motion',tr('微动效图鉴'),tr('九张功能卡')],['guide',tr('使用手册'),tr('安装 技能 依赖')]
   ].map(([id,label,keys])=>({label,keys,run:()=>go($('#'+id))}))
   function go(section){
     section.scrollIntoView({block:'start',behavior:allowMotion()?'smooth':'instant'})
@@ -1239,9 +1770,11 @@ play.onclick=()=>{
     target.focus({preventScroll:true})
   }
   all('.palette button,.pink-switch button').forEach(btn=>{
-    const label=(btn.dataset.pink?'Y2K 黑粉 · ':'')+btn.textContent.trim()
-    destinations.push({label,keys:'配色 主题 '+(btn.dataset.pink||btn.dataset.id)+' '+btn.title,theme:true,run:()=>{btn.click();tell('当前主题 · '+label)}})
+    const label=(btn.dataset.pink?tr('Y2K 黑粉 ·')+' ':'')+btn.textContent.trim()
+    entries.push({label,keys:tr('配色 主题')+' '+(btn.dataset.pink||btn.dataset.id)+' '+btn.title,theme:true,run:()=>{btn.click();tell(tr('当前主题 ·')+' '+label)}})
   })
+  return entries
+  }
   all('dialog').forEach(d=>d.addEventListener('click',e=>{
     if(e.target!==d)return
     const box=d.getBoundingClientRect()
@@ -1258,16 +1791,16 @@ play.onclick=()=>{
   }
   query.oninput=()=>{
     results.replaceChildren();query.removeAttribute('aria-activedescendant')
-    for(const entry of destinations){
+    for(const entry of destinations()){
       if(!(entry.label+' '+entry.keys).toLowerCase().includes(query.value.trim().toLowerCase()))continue
       const b=document.createElement('button')
       b.id='jump-'+results.childElementCount
       b.tabIndex=-1;b.setAttribute('role','option');b.textContent=entry.label
-      const tag=document.createElement('span');tag.className='jump-key';tag.textContent=entry.theme?'配色':'跳转 ↵';b.append(tag)
+      const tag=document.createElement('span');tag.className='jump-key';tag.textContent=entry.theme?tr('配色'):tr('跳转 ↵');b.append(tag)
       b.onclick=()=>{jump.close();entry.run()}
       results.append(b)
     }
-    if(!results.childElementCount)results.textContent='没有匹配项'
+    if(!results.childElementCount)results.textContent=tr('没有匹配项')
     highlight(0)
   }
   query.onkeydown=e=>{
@@ -1424,7 +1957,7 @@ play.onclick=()=>{
   function update(){
     cancelAnimationFrame(frame);last=0;
     play.disabled=globalPause;
-    play.textContent=running&&!globalPause?'暂停':'播放';
+    play.textContent=running&&!globalPause?tr('暂停'):tr('播放');
     if(visible&&!document.hidden){
       draw();
       if(running&&!globalPause&&!drag)frame=requestAnimationFrame(tick);
@@ -1446,8 +1979,12 @@ play.onclick=()=>{
     const rates=[.25,.5,1,1.5,2];
     speed=rates[(rates.indexOf(speed)+1)%rates.length];
     rate.textContent=speed+'×';
-    rate.setAttribute('aria-label','模型动画倍速 '+speed+' 倍，点击切换');
+    rate.setAttribute('aria-label',tr('模型动画倍速 {0} 倍，点击切换',speed));
   };
+  window.addEventListener('studio:locale',()=>{
+    rate.setAttribute('aria-label',tr('模型动画倍速 {0} 倍，点击切换',speed))
+    update()
+  });
   progress.oninput=()=>{running=false;time=+progress.value;update()};
   canvas.onpointerdown=e=>{
     if(drag||e.button!==0)return;
@@ -1488,10 +2025,10 @@ play.onclick=()=>{
   const file = $('picks').querySelector('input')
   const seek = $('wave').querySelector('input')
   const volume = $('volume').querySelector('input')
-  const help = $('note').textContent
+  const help = () => tr('点击播放才会出声，拖动波形可跳转。')
   if (!window.OfflineAudioContext || !window.AudioContext) {
     root.querySelectorAll('.sx-wrap button, .sx-wrap input').forEach(el => el.disabled = true)
-    $('note').textContent = '试听需要支持 Web Audio 的浏览器。'
+    $('note').textContent = tr('试听需要支持 Web Audio 的浏览器。')
     return
   }
   let context, gain, buffer, source, startTime, frame, version = 0
@@ -1532,7 +2069,7 @@ play.onclick=()=>{
     clearTimeout(idle)
     last=0
     const moving=preview && !source && !reduced.matches
-    $('state').textContent=source?'播放中':paused?'已暂停':moving?'静音预览':'未播放'
+    $('state').textContent=source?tr('播放中'):paused?tr('已暂停'):moving?tr('静音预览'):tr('未播放')
     if(!buffer || !visible || document.hidden || paused || source) return
     wave.toggleAttribute('data-preview',moving)
     if(moving) previewFrame=requestAnimationFrame(sweep)
@@ -1568,7 +2105,7 @@ play.onclick=()=>{
     picks.forEach((b,i) => b.setAttribute('aria-pressed', i===index))
     $('name').textContent = title
     $('rate').textContent = (audio.sampleRate/1000) + ' kHz'
-    $('rate').title = '播放采样率'
+    $('rate').title = tr('播放采样率')
     $('total').textContent = time(audio.duration)
     seek.max = audio.duration
     const peaks = new Float32Array(128)
@@ -1583,7 +2120,7 @@ play.onclick=()=>{
     levels = Array.from(peaks,p=>Math.pow(p/max,.44)*48)
     preview=true
     phase=0
-    $('note').textContent = help
+    $('note').textContent = help()
     paint(false)
     update(0)
     syncPreview()
@@ -1593,8 +2130,8 @@ play.onclick=()=>{
     cancelAnimationFrame(frame)
     if (source) { source.onended = null; source.stop(); source.disconnect(); source = null }
     syncPreview()
-    $('play').querySelector('span').textContent = '播放'
-    $('play').setAttribute('aria-label','播放声音')
+    $('play').querySelector('span').textContent = tr('播放')
+    $('play').setAttribute('aria-label',tr('播放声音'))
     $('play').querySelector('path').setAttribute('d','M5 3v14l12-7Z')
   }
 
@@ -1623,14 +2160,14 @@ play.onclick=()=>{
       node.start(0,offset)
       source = node
       syncPreview()
-      context.resume().catch(() => { if (source===node) { stop(); $('note').textContent = '播放受限，请再次点击播放。' } })
-      $('play').querySelector('span').textContent = '暂停'
-      $('play').setAttribute('aria-label','暂停声音')
+      context.resume().catch(() => { if (source===node) { stop(); $('note').textContent = tr('播放受限，请再次点击播放。') } })
+      $('play').querySelector('span').textContent = tr('暂停')
+      $('play').setAttribute('aria-label',tr('暂停声音'))
       $('play').querySelector('path').setAttribute('d','M4 3h4v14H4zm8 0h4v14h-4z')
       tick()
     } catch {
       stop()
-      $('note').textContent = '无法播放，请使用支持 Web Audio 的浏览器。'
+      $('note').textContent = tr('无法播放，请使用支持 Web Audio 的浏览器。')
     }
   }
 
@@ -1663,9 +2200,9 @@ play.onclick=()=>{
         const bytes=Uint8Array.from(atob(encoded[i]),c=>c.charCodeAt(0))
         clips[i]=await decoder.decodeAudioData(bytes.buffer)
       }
-      if(ticket===version) show(clips[i],i,variants[i])
+      if(ticket===version) show(clips[i],i,tr(variants[i]))
     } catch {
-      if(ticket===version) $('note').textContent='无法解码此音效，请选择其他音源。'
+      if(ticket===version) $('note').textContent=tr('无法解码此音效，请选择其他音源。')
     } finally {
       if(ticket===version) seek.disabled=$('play').disabled=!buffer
     }
@@ -1678,7 +2215,7 @@ play.onclick=()=>{
     const ticket = ++version
     stop()
     seek.disabled = $('play').disabled = true
-    $('note').textContent = '正在解析波形…'
+    $('note').textContent = tr('正在解析波形…')
     try {
       if (input.size > 10*1024*1024) throw Error()
       // 先检查时长，避免解码长录音时占用过多内存。
@@ -1701,11 +2238,19 @@ play.onclick=()=>{
       if (audio.duration > 180) throw Error()
       if (ticket===version) show(audio,variants.length,input.name)
     } catch {
-      if (ticket===version) $('note').textContent = '保留原音源。请选择 3 分钟、10 MB 内的可播放音频。'
+      if (ticket===version) $('note').textContent = tr('保留原音源。请选择 3 分钟、10 MB 内的可播放音频。')
     } finally {
       if (ticket===version) seek.disabled = $('play').disabled = !buffer
     }
   }
+  window.addEventListener('studio:locale',()=>{
+    const i=picks.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    if(variants[i]) $('name').textContent=tr(variants[i])
+    $('play').querySelector('span').textContent=source?tr('暂停'):tr('播放')
+    $('play').setAttribute('aria-label',source?tr('暂停声音'):tr('播放声音'))
+    $('note').textContent=help()
+    syncPreview()
+  })
   select(0)
 })()
 
@@ -1797,7 +2342,7 @@ play.onclick=()=>{
       button.style.setProperty('--ax-pos',position);
       button.style.setProperty('--ax-depth',Math.abs(position));
       button.setAttribute('aria-current',String(j===index));
-      button.setAttribute('aria-label',(j===index?'放大':'查看')+'海报 '+series[j][0]);
+      button.setAttribute('aria-label',tr(j===index?'放大海报 {0}':'查看海报 {0}',series[j][0]));
     });
     count.textContent = number(index)+' / '+number(n-1);
     if(!split.hidden){
@@ -1822,9 +2367,13 @@ play.onclick=()=>{
     deck.hidden = !deck.hidden;
     split.hidden = !deck.hidden;
     toggle.setAttribute('aria-pressed',String(deck.hidden));
-    toggle.textContent = deck.hidden ? '扇形画廊' : 'A/B 对比';
+    toggle.textContent = deck.hidden ? tr('扇形画廊') : tr('A/B 对比');
     show(index);
   };
+  window.addEventListener('studio:locale',()=>{
+    toggle.textContent=deck.hidden?tr('扇形画廊'):tr('A/B 对比')
+    show(index)
+  })
   const moveSplit = () => split.style.setProperty('--ax-x',slide.value+'%');
   slide.oninput = () => { split.classList.remove('ax-sweep'); moveSplit(); };
   host.addEventListener('studio:advance',()=>{
@@ -1856,5 +2405,63 @@ play.onclick=()=>{
   show(0);
 })();
 
+</script>
+<script>
+;(()=>{
+  const stops=[['model','模型展台'],['numbers','数字动画'],['art','图像画廊'],['motion','微动效图鉴']]
+  const start=document.querySelector('#tour-start'), bar=document.querySelector('#tour')
+  const [toggle,next,exit]=bar.querySelectorAll('button')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let i=0, timer
+  function label(){
+    bar.querySelector('span').textContent=(i+1)+' / '+stops.length+' · '+tr(stops[i][1])
+    toggle.textContent=timer?'Ⅱ':'▶'
+    toggle.setAttribute('aria-label',timer?tr('暂停导览'):tr('继续导览'))
+  }
+  function pause(){
+    if(bar.hidden)return
+    clearTimeout(timer)
+    timer=null
+    label()
+  }
+  const current=()=>document.getElementById(stops[i][0])
+  function end(){
+    pause()
+    bar.hidden=true
+    current().removeAttribute('data-tour')
+    const heading=current().querySelector('h2,h3')
+    heading.tabIndex=-1
+    heading.focus({preventScroll:true})
+  }
+  function visit(index,run){
+    if(index===stops.length)return end()
+    current().removeAttribute('data-tour')
+    i=index
+    current().setAttribute('data-tour','')
+    current().scrollIntoView({block:i===3?'start':'center',behavior:reduced.matches||paused?'instant':'smooth'})
+    clearTimeout(timer)
+    timer=run?setTimeout(()=>visit(i+1,true),6000):null
+    label()
+  }
+  start.onclick=()=>{
+    bar.hidden=false
+    visit(0,!reduced.matches&&!paused)
+    toggle.focus({preventScroll:true})
+  }
+  toggle.onclick=()=>timer?pause():visit(i,true)
+  next.onclick=()=>visit(i+1,!!timer)
+  exit.onclick=end
+  document.addEventListener('keydown',e=>{
+    if(bar.hidden)return
+    if(e.key==='Escape'&&!document.querySelector('dialog[open]'))end()
+    else if(!bar.contains(e.target))pause()
+  })
+  for(const ev of ['wheel','pointerdown','touchstart'])window.addEventListener(ev,e=>{
+    if(timer&&!bar.contains(e.target)&&!e.target.closest('.locale'))pause()
+  },{passive:true})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+  window.addEventListener('studio:pause',pause)
+  window.addEventListener('studio:locale',label)
+})()
 </script>
 </body></html>

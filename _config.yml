@@ -1,0 +1,8 @@
+exclude:
+  - assets
+  - references
+  - templates/*.ts
+  - templates/*.tsx
+  - README.md
+  - SKILL.md
+  - LICENSE
