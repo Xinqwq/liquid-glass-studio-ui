@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="46" viewBox="0 0 176 46" role="img" aria-labelledby="label">
+  <title id="label">在线预览 Liquid Glass Studio UI</title>
+  <rect x=".75" y=".75" width="174.5" height="44.5" rx="22.25" fill="#ffbff8" stroke="#19131a" stroke-width="1.5"/>
+  <circle cx="25" cy="23" r="11" fill="#19131a"/>
+  <path d="M22.5 17.8 30.5 23l-8 5.2Z" fill="#ffbff8"/>
+  <text x="49" y="29" fill="#19131a" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="1">在线预览</text>
+  <path d="M142 28l11-11m-10 0h10v10" fill="none" stroke="#19131a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
